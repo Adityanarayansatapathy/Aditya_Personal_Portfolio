@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Mail, Phone, MapPin, Github, Linkedin, Send, CheckCircle } from 'lucide-react';
+import { Mail, Phone, MapPin, Github, Linkedin, Send, CheckCircle, MessageCircle, Twitter, Code2, ExternalLink } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -45,19 +45,37 @@ const Contact = () => {
       name: 'GitHub',
       icon: Github,
       href: 'https://github.com/aditya',
-      color: 'hover:text-gray-600'
+      color: 'hover:text-gray-400'
     },
     {
       name: 'LinkedIn',
       icon: Linkedin,
       href: 'https://linkedin.com/in/aditya-developer',
-      color: 'hover:text-blue-600'
+      color: 'hover:text-blue-400'
     },
     {
-      name: 'Email',
-      icon: Mail,
-      href: 'mailto:aditya.developer@email.com',
-      color: 'hover:text-red-500'
+      name: 'WhatsApp',
+      icon: MessageCircle,
+      href: 'https://wa.me/919876543210',
+      color: 'hover:text-green-400'
+    },
+    {
+      name: 'Twitter',
+      icon: Twitter,
+      href: 'https://twitter.com/aditya_dev',
+      color: 'hover:text-sky-400'
+    },
+    {
+      name: 'Telegram',
+      icon: Send,
+      href: 'https://t.me/aditya_dev',
+      color: 'hover:text-blue-500'
+    },
+    {
+      name: 'Stack Overflow',
+      icon: Code2,
+      href: 'https://stackoverflow.com/users/aditya',
+      color: 'hover:text-orange-400'
     }
   ];
 
@@ -154,10 +172,10 @@ const Contact = () => {
               })}
             </div>
 
-            {/* Social Links */}
+            {/* Enhanced Social Links */}
             <div className="pt-8">
-              <h4 className="font-semibold text-foreground mb-4">Follow Me</h4>
-              <div className="flex space-x-4">
+              <h4 className="font-semibold text-foreground mb-4">Connect With Me</h4>
+              <div className="grid grid-cols-3 gap-3">
                 {socialLinks.map((social, index) => {
                   const Icon = social.icon;
                   return (
@@ -166,9 +184,11 @@ const Contact = () => {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`p-3 glass rounded-full text-muted-foreground ${social.color} hover:scale-110 transition-all duration-300`}
+                      className={`p-4 electric-border rounded-lg text-muted-foreground ${social.color} hover:shadow-glow hover:scale-105 transition-all duration-300 group flex flex-col items-center`}
+                      title={social.name}
                     >
-                      <Icon className="h-5 w-5" />
+                      <Icon className="h-5 w-5 mb-1 group-hover:scale-110 transition-transform" />
+                      <span className="text-xs">{social.name}</span>
                     </a>
                   );
                 })}
@@ -287,34 +307,56 @@ const Contact = () => {
           </div>
         </div>
 
-        {/* Quick Contact Options */}
+        {/* Enhanced Quick Contact Options */}
         <div className="mt-16 fade-in-delay-3">
           <div className="text-center mb-8">
-            <h3 className="text-2xl font-bold text-foreground mb-4">Quick Contact</h3>
-            <p className="text-muted-foreground">Prefer a more direct approach? Reach out instantly</p>
+            <h3 className="text-2xl font-bold gradient-text mb-4">Quick Actions</h3>
+            <p className="text-muted-foreground">Ready to take the next step? Let's make it happen!</p>
           </div>
           
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
             <Button 
-              onClick={() => window.open('mailto:aditya.developer@email.com?subject=Job Opportunity&body=Hi Aditya, I would like to discuss a job opportunity with you.', '_blank')}
-              className="btn-hero px-8 py-3 group"
+              onClick={() => window.open('mailto:aditya.developer@email.com?subject=Professional Inquiry&body=Hi Aditya, I would like to discuss opportunities with you.', '_blank')}
+              className="btn-hero px-6 py-4 h-auto flex-col group"
             >
-              <Mail className="mr-2 h-5 w-5 group-hover:scale-110 transition-transform" />
-              Hire Me
+              <Mail className="h-6 w-6 mb-2 group-hover:scale-110 transition-transform" />
+              <span className="font-semibold">Email Me</span>
+              <span className="text-xs opacity-90">Direct Contact</span>
             </Button>
             
             <Button 
+              onClick={() => window.open('https://wa.me/919876543210?text=Hi Aditya, I found your portfolio and would like to connect!', '_blank')}
+              variant="outline"
+              className="btn-ghost px-6 py-4 h-auto flex-col group hover:bg-green-500/10"
+            >
+              <MessageCircle className="h-6 w-6 mb-2 group-hover:scale-110 transition-transform" />
+              <span className="font-semibold">WhatsApp</span>
+              <span className="text-xs opacity-70">Quick Chat</span>
+            </Button>
+
+            <Button 
               onClick={() => {
                 const link = document.createElement('a');
-                link.href = '/Aditya_Resume.pdf'; // You would put the actual resume file here
+                link.href = '/Aditya_Resume.pdf';
                 link.download = 'Aditya_Resume.pdf';
                 link.click();
               }}
               variant="outline"
-              className="btn-ghost px-8 py-3 group"
+              className="btn-ghost px-6 py-4 h-auto flex-col group hover:bg-blue-500/10"
             >
-              <CheckCircle className="mr-2 h-5 w-5 group-hover:scale-110 transition-transform" />
-              Download Resume
+              <CheckCircle className="h-6 w-6 mb-2 group-hover:animate-bounce transition-transform" />
+              <span className="font-semibold">Download Resume</span>
+              <span className="text-xs opacity-70">PDF Format</span>
+            </Button>
+
+            <Button 
+              onClick={() => window.open('https://linkedin.com/in/aditya-developer', '_blank')}
+              variant="outline"
+              className="btn-ghost px-6 py-4 h-auto flex-col group hover:bg-blue-600/10"
+            >
+              <Linkedin className="h-6 w-6 mb-2 group-hover:scale-110 transition-transform" />
+              <span className="font-semibold">LinkedIn</span>
+              <span className="text-xs opacity-70">Professional Network</span>
             </Button>
           </div>
         </div>

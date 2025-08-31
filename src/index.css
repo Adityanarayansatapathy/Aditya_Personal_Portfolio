@@ -2,32 +2,32 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Modern Portfolio Design System - 2025 */
-/* Professional color palette with glassmorphism effects */
+/* Premium Portfolio Design System - 2025 Edition */
+/* Cutting-edge color palette with dynamic gradients and glassmorphism */
 
 @layer base {
   :root {
-    /* Core Background Colors */
-    --background: 240 10% 4%;
-    --foreground: 240 10% 98%;
-    --surface: 240 10% 6%;
-    --surface-glass: 240 10% 8%;
+    /* Core Background Colors - Deep Dark Professional */
+    --background: 222 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --surface: 222 84% 6%;
+    --surface-glass: 222 84% 8%;
 
-    /* Glass morphism variables */
-    --glass-bg: 240 10% 8% / 0.8;
-    --glass-border: 240 15% 20% / 0.2;
-    --glass-shadow: 240 30% 0% / 0.15;
+    /* Glass morphism variables - Enhanced depth */
+    --glass-bg: 222 84% 8% / 0.9;
+    --glass-border: 217 32% 17% / 0.3;
+    --glass-shadow: 222 84% 0% / 0.25;
 
-    /* Brand Colors - Professional Blue/Purple Gradient */
-    --primary: 230 80% 60%;
-    --primary-dark: 230 80% 45%;
-    --primary-light: 230 80% 75%;
-    --primary-foreground: 240 10% 98%;
+    /* Brand Colors - Premium Cyan/Blue/Purple Gradient */
+    --primary: 199 89% 48%;
+    --primary-dark: 200 98% 39%;
+    --primary-light: 198 93% 60%;
+    --primary-foreground: 210 40% 98%;
 
-    /* Accent Colors */
-    --accent: 280 70% 65%;
-    --accent-dark: 280 70% 50%;
-    --accent-foreground: 240 10% 98%;
+    /* Accent Colors - Electric Purple */
+    --accent: 271 81% 56%;
+    --accent-dark: 271 81% 46%;
+    --accent-foreground: 210 40% 98%;
 
     /* Neutral Colors */
     --secondary: 240 10% 12%;
@@ -50,19 +50,24 @@
     --popover: 240 10% 8%;
     --popover-foreground: 240 10% 98%;
 
-    /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(230 80% 60%), hsl(280 70% 65%));
-    --gradient-hero: linear-gradient(135deg, hsl(230 80% 60% / 0.1), hsl(280 70% 65% / 0.1));
-    --gradient-card: linear-gradient(135deg, hsl(240 10% 8% / 0.8), hsl(240 10% 12% / 0.6));
-    --gradient-text: linear-gradient(135deg, hsl(230 80% 75%), hsl(280 70% 75%));
+    /* Premium Gradients - Multi-stop Animations */
+    --gradient-primary: linear-gradient(135deg, hsl(199 89% 48%), hsl(271 81% 56%), hsl(217 91% 60%));
+    --gradient-hero: linear-gradient(135deg, hsl(199 89% 48% / 0.1), hsl(271 81% 56% / 0.1), hsl(217 91% 60% / 0.1));
+    --gradient-card: linear-gradient(135deg, hsl(222 84% 8% / 0.9), hsl(222 84% 12% / 0.7));
+    --gradient-text: linear-gradient(135deg, hsl(199 89% 60%), hsl(271 81% 66%), hsl(217 91% 70%));
+    --gradient-cta: linear-gradient(135deg, hsl(199 89% 48%), hsl(271 81% 56%));
+    --gradient-electric: linear-gradient(45deg, hsl(199 89% 48%), hsl(271 81% 56%), hsl(320 65% 52%), hsl(199 89% 48%));
+    --gradient-aurora: linear-gradient(135deg, hsl(199 89% 48% / 0.3), hsl(271 81% 56% / 0.3), hsl(320 65% 52% / 0.3));
 
-    /* Shadows */
-    --shadow-sm: 0 1px 2px hsl(240 30% 0% / 0.05);
-    --shadow-md: 0 4px 6px hsl(240 30% 0% / 0.1);
-    --shadow-lg: 0 10px 15px hsl(240 30% 0% / 0.1);
-    --shadow-xl: 0 20px 25px hsl(240 30% 0% / 0.15);
-    --shadow-glow: 0 0 20px hsl(230 80% 60% / 0.3);
-    --shadow-glow-accent: 0 0 30px hsl(280 70% 65% / 0.2);
+    /* Premium Shadows - Enhanced Glow Effects */
+    --shadow-sm: 0 1px 2px hsl(222 84% 0% / 0.08);
+    --shadow-md: 0 4px 6px hsl(222 84% 0% / 0.15);
+    --shadow-lg: 0 10px 15px hsl(222 84% 0% / 0.2);
+    --shadow-xl: 0 20px 25px hsl(222 84% 0% / 0.25);
+    --shadow-glow: 0 0 30px hsl(199 89% 48% / 0.4);
+    --shadow-glow-accent: 0 0 40px hsl(271 81% 56% / 0.3);
+    --shadow-electric: 0 0 50px hsl(199 89% 48% / 0.5), 0 0 100px hsl(271 81% 56% / 0.3);
+    --shadow-aurora: 0 0 60px hsl(199 89% 48% / 0.3), 0 0 120px hsl(271 81% 56% / 0.2), 0 0 180px hsl(320 65% 52% / 0.1);
 
     /* Animations */
     --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
@@ -264,30 +269,71 @@
     box-shadow: var(--shadow-xl), var(--shadow-glow);
   }
 
-  /* Button variants */
+  /* Enhanced Button variants */
   .btn-hero {
-    background: var(--gradient-primary);
+    background: var(--gradient-cta);
     color: hsl(var(--primary-foreground));
     border: none;
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--shadow-lg), var(--shadow-glow);
     transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
   }
 
   .btn-hero:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-xl), var(--shadow-glow);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-electric);
+    background: var(--gradient-electric);
   }
 
   .btn-ghost {
-    background: transparent;
+    background: hsl(var(--glass-bg));
     color: hsl(var(--foreground));
     border: 1px solid hsl(var(--border));
     transition: var(--transition-smooth);
+    backdrop-filter: blur(20px);
   }
 
   .btn-ghost:hover {
-    background: hsl(var(--glass-bg));
+    background: hsl(var(--primary) / 0.1);
     border-color: hsl(var(--primary));
     color: hsl(var(--primary));
+    box-shadow: var(--shadow-glow);
+  }
+
+  /* Premium Effects */
+  .electric-border {
+    position: relative;
+    background: var(--gradient-card);
+    border: 1px solid hsl(var(--primary) / 0.2);
+  }
+
+  .electric-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 2px;
+    background: var(--gradient-electric);
+    border-radius: inherit;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    animation: borderGlow 3s linear infinite;
+  }
+
+  @keyframes borderGlow {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  .aurora-bg {
+    background: var(--gradient-aurora);
+    animation: auroraShift 8s ease-in-out infinite;
+  }
+
+  @keyframes auroraShift {
+    0%, 100% { filter: hue-rotate(0deg); }
+    25% { filter: hue-rotate(90deg); }
+    50% { filter: hue-rotate(180deg); }
+    75% { filter: hue-rotate(270deg); }
   }
 }

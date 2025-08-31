@@ -14,6 +14,7 @@ const Navbar = () => {
     { name: 'Experience', href: '#experience' },
     { name: 'Projects', href: '#projects' },
     { name: 'Education', href: '#education' },
+    { name: 'Resume', href: '#resume' },
     { name: 'Contact', href: '#contact' },
   ];
 
@@ -75,9 +76,9 @@ const Navbar = () => {
                 <a
                   key={item.name}
                   href={item.href}
-                  className={`px-3 py-2 rounded-md text-sm font-medium transition-all duration-300 animate-underline ${
+                  className={`px-3 py-2 rounded-lg text-sm font-medium transition-all duration-300 animate-underline hover:bg-primary/10 ${
                     activeSection === item.href.substring(1)
-                      ? 'text-primary bg-primary/10'
+                      ? 'text-primary bg-primary/10 shadow-glow'
                       : 'text-muted-foreground hover:text-primary'
                   }`}
                   onClick={(e) => {

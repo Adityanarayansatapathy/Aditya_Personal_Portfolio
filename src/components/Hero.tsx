@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Download, Mail, Github, Linkedin, ExternalLink } from 'lucide-react';
+import { Download, Mail, Github, Linkedin, ExternalLink, Phone, MessageCircle, Twitter, Send, Code2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import heroAvatar from '@/assets/hero-avatar.jpg';
 
@@ -47,16 +47,20 @@ const Hero = () => {
     link.click();
   };
 
-  const handleHireMe = () => {
-    window.location.href = 'mailto:aditya@email.com?subject=Hiring Inquiry';
+  const scrollToContact = () => {
+    const contactSection = document.getElementById('contact');
+    if (contactSection) {
+      contactSection.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   return (
     <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden">
-      {/* Background Effects */}
-      <div className="absolute inset-0 bg-gradient-hero opacity-30"></div>
-      <div className="absolute top-20 left-10 w-72 h-72 bg-gradient-primary rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-float"></div>
-      <div className="absolute bottom-20 right-10 w-96 h-96 bg-gradient-primary rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-float" style={{ animationDelay: '2s' }}></div>
+      {/* Enhanced Background Effects */}
+      <div className="absolute inset-0 aurora-bg opacity-20"></div>
+      <div className="absolute top-20 left-10 w-96 h-96 bg-gradient-electric rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-float"></div>
+      <div className="absolute bottom-20 right-10 w-[600px] h-[600px] bg-gradient-primary rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float" style={{ animationDelay: '2s' }}></div>
+      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-aurora rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-float" style={{ animationDelay: '4s' }}></div>
       
       <div className="container mx-auto px-4 py-20 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
@@ -98,73 +102,120 @@ const Hero = () => {
             <div className="flex flex-col sm:flex-row gap-4 pt-4 fade-in-delay-3">
               <Button 
                 onClick={handleDownloadResume}
-                className="btn-hero px-8 py-3 text-lg font-semibold group"
+                className="btn-hero px-8 py-3 text-lg font-semibold group relative overflow-hidden"
               >
                 <Download className="mr-2 h-5 w-5 group-hover:animate-bounce" />
                 Download Resume
+                <div className="absolute inset-0 bg-gradient-electric opacity-0 group-hover:opacity-20 transition-opacity"></div>
               </Button>
               <Button 
-                onClick={handleHireMe}
+                onClick={scrollToContact}
                 variant="outline"
                 className="btn-ghost px-8 py-3 text-lg font-semibold group"
               >
                 <Mail className="mr-2 h-5 w-5 group-hover:scale-110 transition-transform" />
-                Hire Me
+                Let's Connect
               </Button>
             </div>
 
-            {/* Social Links */}
-            <div className="flex space-x-6 pt-4 fade-in-delay-3">
+            {/* Enhanced Social Links */}
+            <div className="grid grid-cols-4 sm:flex sm:space-x-4 gap-3 pt-4 fade-in-delay-3">
               <a 
                 href="https://github.com/aditya" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors hover:scale-110 transform"
+                className="p-3 glass rounded-full text-muted-foreground hover:text-primary hover:shadow-glow transition-all hover:scale-110 transform group"
+                title="GitHub"
               >
-                <Github className="h-6 w-6" />
+                <Github className="h-5 w-5 group-hover:rotate-12 transition-transform" />
               </a>
               <a 
-                href="https://linkedin.com/in/aditya" 
+                href="https://linkedin.com/in/aditya-developer" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors hover:scale-110 transform"
+                className="p-3 glass rounded-full text-muted-foreground hover:text-blue-400 hover:shadow-glow transition-all hover:scale-110 transform group"
+                title="LinkedIn"
               >
-                <Linkedin className="h-6 w-6" />
+                <Linkedin className="h-5 w-5 group-hover:scale-110 transition-transform" />
               </a>
               <a 
-                href="mailto:aditya@email.com"
-                className="text-muted-foreground hover:text-primary transition-colors hover:scale-110 transform"
+                href="mailto:aditya.developer@email.com"
+                className="p-3 glass rounded-full text-muted-foreground hover:text-red-400 hover:shadow-glow transition-all hover:scale-110 transform group"
+                title="Email"
               >
-                <Mail className="h-6 w-6" />
+                <Mail className="h-5 w-5 group-hover:scale-110 transition-transform" />
               </a>
               <a 
-                href="https://leetcode.com/aditya" 
+                href="tel:+919876543210"
+                className="p-3 glass rounded-full text-muted-foreground hover:text-green-400 hover:shadow-glow transition-all hover:scale-110 transform group"
+                title="Phone"
+              >
+                <Phone className="h-5 w-5 group-hover:rotate-12 transition-transform" />
+              </a>
+              <a 
+                href="https://wa.me/919876543210"
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors hover:scale-110 transform"
+                className="p-3 glass rounded-full text-muted-foreground hover:text-green-500 hover:shadow-glow transition-all hover:scale-110 transform group"
+                title="WhatsApp"
               >
-                <ExternalLink className="h-6 w-6" />
+                <MessageCircle className="h-5 w-5 group-hover:scale-110 transition-transform" />
+              </a>
+              <a 
+                href="https://twitter.com/aditya_dev"
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="p-3 glass rounded-full text-muted-foreground hover:text-sky-400 hover:shadow-glow transition-all hover:scale-110 transform group"
+                title="Twitter"
+              >
+                <Twitter className="h-5 w-5 group-hover:rotate-12 transition-transform" />
+              </a>
+              <a 
+                href="https://t.me/aditya_dev"
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="p-3 glass rounded-full text-muted-foreground hover:text-blue-500 hover:shadow-glow transition-all hover:scale-110 transform group"
+                title="Telegram"
+              >
+                <Send className="h-5 w-5 group-hover:scale-110 transition-transform" />
+              </a>
+              <a 
+                href="https://stackoverflow.com/users/aditya"
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="p-3 glass rounded-full text-muted-foreground hover:text-orange-400 hover:shadow-glow transition-all hover:scale-110 transform group"
+                title="Stack Overflow"
+              >
+                <Code2 className="h-5 w-5 group-hover:rotate-12 transition-transform" />
               </a>
             </div>
           </div>
 
-          {/* Avatar/Image */}
+          {/* Enhanced Avatar/Image */}
           <div className="flex justify-center lg:justify-end fade-in-delay-2">
             <div className="relative">
-              <div className="absolute inset-0 bg-gradient-primary rounded-full blur-2xl opacity-30 scale-110 animate-pulse-glow"></div>
-              <div className="relative w-80 h-80 md:w-96 md:h-96 rounded-full overflow-hidden glass border-4 border-primary/20 hover:border-primary/40 transition-all duration-500 hover:scale-105">
+              <div className="absolute inset-0 bg-gradient-electric rounded-full blur-3xl opacity-40 scale-125 animate-pulse-glow"></div>
+              <div className="absolute inset-0 bg-gradient-aurora rounded-full blur-2xl opacity-20 scale-110 animate-pulse" style={{ animationDelay: '1s' }}></div>
+              <div className="relative w-80 h-80 md:w-96 md:h-96 lg:w-[28rem] lg:h-[28rem] rounded-full overflow-hidden electric-border hover:shadow-aurora transition-all duration-700 hover:scale-105 group">
                 <img 
                   src={heroAvatar} 
                   alt="Aditya - Java Full Stack Developer"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                 />
+                <div className="absolute inset-0 bg-gradient-electric opacity-0 group-hover:opacity-10 transition-opacity duration-500"></div>
               </div>
-              {/* Floating Elements */}
-              <div className="absolute -top-4 -right-4 w-16 h-16 bg-gradient-primary rounded-lg glass flex items-center justify-center animate-float">
-                <span className="text-2xl">☕</span>
+              {/* Enhanced Floating Elements */}
+              <div className="absolute -top-6 -right-6 w-20 h-20 bg-gradient-cta rounded-2xl electric-border flex items-center justify-center animate-float shadow-electric">
+                <span className="text-3xl">☕</span>
               </div>
-              <div className="absolute -bottom-4 -left-4 w-16 h-16 bg-gradient-primary rounded-lg glass flex items-center justify-center animate-float" style={{ animationDelay: '1s' }}>
-                <span className="text-2xl">🚀</span>
+              <div className="absolute -bottom-6 -left-6 w-20 h-20 bg-gradient-electric rounded-2xl electric-border flex items-center justify-center animate-float shadow-aurora" style={{ animationDelay: '1s' }}>
+                <span className="text-3xl">🚀</span>
+              </div>
+              <div className="absolute top-1/2 -right-8 w-16 h-16 bg-gradient-aurora rounded-xl electric-border flex items-center justify-center animate-float shadow-glow" style={{ animationDelay: '2s' }}>
+                <span className="text-2xl">💻</span>
+              </div>
+              <div className="absolute top-1/2 -left-8 w-16 h-16 bg-gradient-primary rounded-xl electric-border flex items-center justify-center animate-float shadow-glow-accent" style={{ animationDelay: '3s' }}>
+                <span className="text-2xl">⚡</span>
               </div>
             </div>
           </div>
