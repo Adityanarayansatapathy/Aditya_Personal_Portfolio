@@ -12,8 +12,12 @@ import {
   Server,
   Smartphone,
   Boxes,
-  Workflow
+  Workflow,
+  TrendingUp,
+  Award,
+  Target
 } from 'lucide-react';
+import { PieChart, Pie, Cell, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar } from 'recharts';
 
 const Skills = () => {
   const [activeCategory, setActiveCategory] = useState('all');
@@ -65,6 +69,41 @@ const Skills = () => {
     { name: 'Maven', level: 85, category: 'tools', icon: '📦', color: 'bg-red-500' }
   ];
 
+  // Data for pie charts
+  const skillCategoryData = [
+    { name: 'Backend', value: 35, color: '#3B82F6' },
+    { name: 'Frontend', value: 30, color: '#8B5CF6' },
+    { name: 'Database', value: 15, color: '#06B6D4' },
+    { name: 'Cloud & DevOps', value: 12, color: '#F59E0B' },
+    { name: 'Tools', value: 8, color: '#10B981' }
+  ];
+
+  const experienceData = [
+    { name: 'Java', years: 3, level: 95 },
+    { name: 'Spring Boot', years: 2.5, level: 90 },
+    { name: 'Angular', years: 2, level: 88 },
+    { name: 'React', years: 1.8, level: 85 },
+    { name: 'MySQL', years: 2.5, level: 90 },
+    { name: 'AWS', years: 1.5, level: 75 }
+  ];
+
+  const radarData = [
+    { skill: 'Backend Development', A: 95, fullMark: 100 },
+    { skill: 'Frontend Development', A: 85, fullMark: 100 },
+    { skill: 'Database Design', A: 90, fullMark: 100 },
+    { skill: 'Cloud Services', A: 75, fullMark: 100 },
+    { skill: 'System Architecture', A: 80, fullMark: 100 },
+    { skill: 'API Development', A: 92, fullMark: 100 }
+  ];
+
+  const proficiencyData = [
+    { category: 'Java Ecosystem', skills: ['Core Java', 'Spring Boot', 'Hibernate'], proficiency: 95 },
+    { category: 'Frontend Technologies', skills: ['Angular', 'React', 'TypeScript'], proficiency: 85 },
+    { category: 'Database Technologies', skills: ['MySQL', 'Oracle', 'MongoDB'], proficiency: 88 },
+    { category: 'Cloud & DevOps', skills: ['AWS', 'Docker', 'Jenkins'], proficiency: 75 },
+    { category: 'Development Tools', skills: ['Git', 'IntelliJ', 'VS Code'], proficiency: 92 }
+  ];
+
   const filteredSkills = activeCategory === 'all' 
     ? skills 
     : skills.filter(skill => skill.category === activeCategory);
@@ -80,16 +119,176 @@ const Skills = () => {
     return categoryIcons[category] || Code;
   };
 
+  const COLORS = ['#3B82F6', '#8B5CF6', '#06B6D4', '#F59E0B', '#10B981'];
+
   return (
     <section id="skills" className="py-20 relative">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16 fade-in-up">
           <h2 className="text-4xl md:text-5xl font-bold gradient-text mb-4">
-            Technical Skills
+            Technical Expertise
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Here's a comprehensive overview of my technical expertise and proficiency levels
+            Comprehensive visualization of my technical skills, experience levels, and proficiency across different technologies
           </p>
+        </div>
+
+        {/* Skills Analytics Dashboard */}
+        <div className="grid lg:grid-cols-2 gap-8 mb-16 fade-in-delay-1">
+          {/* Pie Chart - Skills Distribution */}
+          <Card className="luxury-glass premium-card-hover electric-border">
+            <CardContent className="p-8">
+              <div className="flex items-center mb-6">
+                <Target className="w-6 h-6 text-primary mr-3" />
+                <h3 className="text-2xl font-bold gradient-text">Skills Distribution</h3>
+              </div>
+              <div className="h-80">
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie
+                      data={skillCategoryData}
+                      cx="50%"
+                      cy="50%"
+                      labelLine={false}
+                      label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
+                      outerRadius={100}
+                      fill="#8884d8"
+                      dataKey="value"
+                      animationBegin={0}
+                      animationDuration={1500}
+                    >
+                      {skillCategoryData.map((entry, index) => (
+                        <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                      ))}
+                    </Pie>
+                    <Tooltip 
+                      contentStyle={{ 
+                        backgroundColor: 'hsl(var(--card))', 
+                        border: '1px solid hsl(var(--border))',
+                        borderRadius: '8px'
+                      }} 
+                    />
+                  </PieChart>
+                </ResponsiveContainer>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Experience Timeline Bar Chart */}
+          <Card className="luxury-glass premium-card-hover electric-border">
+            <CardContent className="p-8">
+              <div className="flex items-center mb-6">
+                <TrendingUp className="w-6 h-6 text-primary mr-3" />
+                <h3 className="text-2xl font-bold gradient-text">Experience & Proficiency</h3>
+              </div>
+              <div className="h-80">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={experienceData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                    <XAxis 
+                      dataKey="name" 
+                      stroke="hsl(var(--muted-foreground))"
+                      fontSize={12}
+                    />
+                    <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
+                    <Tooltip 
+                      contentStyle={{ 
+                        backgroundColor: 'hsl(var(--card))', 
+                        border: '1px solid hsl(var(--border))',
+                        borderRadius: '8px'
+                      }} 
+                    />
+                    <Bar dataKey="level" fill="url(#colorGradient)" radius={[4, 4, 0, 0]} />
+                    <defs>
+                      <linearGradient id="colorGradient" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="#3B82F6" stopOpacity={0.8}/>
+                        <stop offset="95%" stopColor="#8B5CF6" stopOpacity={0.6}/>
+                      </linearGradient>
+                    </defs>
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Radar Chart - Skill Areas */}
+        <div className="mb-16 fade-in-delay-2">
+          <Card className="luxury-glass premium-card-hover electric-border">
+            <CardContent className="p-8">
+              <div className="flex items-center justify-center mb-6">
+                <Award className="w-6 h-6 text-primary mr-3" />
+                <h3 className="text-2xl font-bold gradient-text">Technical Competency Radar</h3>
+              </div>
+              <div className="h-96">
+                <ResponsiveContainer width="100%" height="100%">
+                  <RadarChart data={radarData} margin={{ top: 20, right: 80, bottom: 20, left: 80 }}>
+                    <PolarGrid stroke="hsl(var(--border))" />
+                    <PolarAngleAxis 
+                      dataKey="skill" 
+                      tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }}
+                    />
+                    <PolarRadiusAxis 
+                      angle={30} 
+                      domain={[0, 100]} 
+                      tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 10 }}
+                    />
+                    <Radar
+                      name="Proficiency"
+                      dataKey="A"
+                      stroke="#3B82F6"
+                      fill="#3B82F6"
+                      fillOpacity={0.3}
+                      strokeWidth={2}
+                    />
+                    <Tooltip 
+                      contentStyle={{ 
+                        backgroundColor: 'hsl(var(--card))', 
+                        border: '1px solid hsl(var(--border))',
+                        borderRadius: '8px'
+                      }} 
+                    />
+                  </RadarChart>
+                </ResponsiveContainer>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Proficiency Meters */}
+        <div className="mb-16 fade-in-delay-2">
+          <h3 className="text-3xl font-bold gradient-text text-center mb-8">Technology Proficiency</h3>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {proficiencyData.map((item, index) => (
+              <Card key={index} className="luxury-glass premium-card-hover">
+                <CardContent className="p-6">
+                  <h4 className="text-lg font-bold text-foreground mb-4">{item.category}</h4>
+                  <div className="space-y-3 mb-4">
+                    {item.skills.map((skill, skillIndex) => (
+                      <Badge key={skillIndex} variant="outline" className="mr-2 mb-2">
+                        {skill}
+                      </Badge>
+                    ))}
+                  </div>
+                  <div className="space-y-2">
+                    <div className="flex justify-between text-sm">
+                      <span>Proficiency</span>
+                      <span className="font-bold text-primary">{item.proficiency}%</span>
+                    </div>
+                    <div className="w-full bg-muted rounded-full h-3 overflow-hidden">
+                      <div 
+                        className="h-full bg-gradient-primary rounded-full transition-all duration-1000 ease-out"
+                        style={{ 
+                          width: `${item.proficiency}%`,
+                          animationDelay: `${index * 0.2}s`
+                        }}
+                      ></div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
         </div>
 
         {/* Category Filter */}

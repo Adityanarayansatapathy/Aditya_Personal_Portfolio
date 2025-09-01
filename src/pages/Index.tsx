@@ -5,6 +5,9 @@ import Skills from '@/components/Skills';
 import Experience from '@/components/Experience';
 import Projects from '@/components/Projects';
 import Education from '@/components/Education';
+import Certifications from '@/components/Certifications';
+import Testimonials from '@/components/Testimonials';
+import GitHubStats from '@/components/GitHubStats';
 import Resume from '@/components/Resume';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
@@ -21,6 +24,9 @@ const Index = () => {
         <Experience />
         <Projects />
         <Education />
+        <Certifications />
+        <GitHubStats />
+        <Testimonials />
         <Resume />
         <Contact />
       </main>
