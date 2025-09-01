@@ -91,7 +91,7 @@ const About = () => {
               return (
                 <Card 
                   key={index} 
-                  className="glass-strong card-hover group cursor-default"
+                  className="luxury-glass premium-card-hover group cursor-default"
                 >
                   <CardContent className="p-6 text-center">
                     <div className="mb-4 flex justify-center">
@@ -114,12 +114,15 @@ const About = () => {
 
         {/* Fun Fact */}
         <div className="mt-16 text-center fade-in-delay-3">
-          <div className="glass-strong rounded-2xl p-8 max-w-4xl mx-auto">
-            <h3 className="text-2xl font-bold gradient-text mb-4">Fun Fact</h3>
-            <p className="text-lg text-muted-foreground">
-              I've written over <span className="text-primary font-semibold">100,000 lines of code</span> and 
-              consumed approximately <span className="text-primary font-semibold">2,000 cups of coffee</span> ☕ 
-              in my journey as a developer. Currently working on building amazing solutions that impact real users!
+          <div className="luxury-glass rounded-3xl p-10 max-w-5xl mx-auto electric-border">
+            <h3 className="text-3xl font-bold gradient-text mb-6">Developer Journey</h3>
+            <p className="text-xl text-muted-foreground leading-relaxed">
+              I've architected over <span className="text-primary font-bold text-2xl">150,000 lines of code</span>, 
+              powered by approximately <span className="text-accent font-bold text-2xl">3,000 cups of coffee</span> ☕ 
+              and fueled by <span className="text-accent-gold font-bold text-2xl">endless curiosity</span> ✨ 
+              <br />
+              <br />
+              Currently crafting digital experiences that transform ideas into reality and impact millions of users worldwide! 🚀
             </p>
           </div>
         </div>

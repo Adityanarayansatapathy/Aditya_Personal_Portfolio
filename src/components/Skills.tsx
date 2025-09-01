@@ -119,7 +119,7 @@ const Skills = () => {
           {filteredSkills.map((skill, index) => (
             <Card 
               key={skill.name} 
-              className="glass-strong card-hover group"
+              className="luxury-glass premium-card-hover group"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
               <CardContent className="p-6">
@@ -163,9 +163,9 @@ const Skills = () => {
 
         {/* Skill Summary Stats */}
         <div className="mt-16 fade-in-delay-3">
-          <div className="glass-strong rounded-2xl p-8">
-            <h3 className="text-2xl font-bold text-center gradient-text mb-8">
-              Skill Summary
+          <div className="luxury-glass rounded-3xl p-10 electric-border">
+            <h3 className="text-3xl font-bold text-center gradient-text mb-10">
+              Technical Arsenal
             </h3>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
               <div className="text-center">

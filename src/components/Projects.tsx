@@ -168,7 +168,7 @@ const Projects = () => {
           {filteredProjects.map((project, index) => (
             <Card 
               key={project.title} 
-              className="glass-strong card-hover group overflow-hidden"
+              className="luxury-glass premium-card-hover group overflow-hidden electric-border"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
               <CardContent className="p-0">
@@ -275,9 +275,9 @@ const Projects = () => {
 
         {/* Project Stats */}
         <div className="mt-16 fade-in-delay-3">
-          <div className="glass-strong rounded-2xl p-8">
-            <h3 className="text-2xl font-bold text-center gradient-text mb-8">
-              Project Impact
+          <div className="luxury-glass rounded-3xl p-10 electric-border">
+            <h3 className="text-3xl font-bold text-center gradient-text mb-10">
+              Portfolio Impact
             </h3>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
               <div className="text-center">

@@ -55,12 +55,13 @@ const Hero = () => {
   };
 
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden">
-      {/* Enhanced Background Effects */}
-      <div className="absolute inset-0 aurora-bg opacity-20"></div>
-      <div className="absolute top-20 left-10 w-96 h-96 bg-gradient-electric rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-float"></div>
-      <div className="absolute bottom-20 right-10 w-[600px] h-[600px] bg-gradient-primary rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float" style={{ animationDelay: '2s' }}></div>
-      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-aurora rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-float" style={{ animationDelay: '4s' }}></div>
+    <section id="home" className="min-h-screen flex items-center justify-center relative overflow-hidden mesh-bg">
+      {/* Premium Background Effects */}
+      <div className="absolute inset-0 aurora-bg opacity-15"></div>
+      <div className="absolute top-10 left-20 w-[500px] h-[500px] bg-gradient-luxury rounded-full mix-blend-screen filter blur-3xl opacity-25 animate-float"></div>
+      <div className="absolute bottom-10 right-20 w-[700px] h-[700px] bg-gradient-primary rounded-full mix-blend-screen filter blur-3xl opacity-15 animate-float" style={{ animationDelay: '3s' }}></div>
+      <div className="absolute top-1/3 left-1/3 w-[400px] h-[400px] bg-gradient-electric rounded-full mix-blend-overlay filter blur-3xl opacity-20 animate-float" style={{ animationDelay: '6s' }}></div>
+      <div className="absolute bottom-1/3 right-1/3 w-[600px] h-[600px] bg-gradient-mesh rounded-full mix-blend-soft-light filter blur-3xl opacity-10 animate-float" style={{ animationDelay: '9s' }}></div>
       
       <div className="container mx-auto px-4 py-20 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
@@ -192,30 +193,38 @@ const Hero = () => {
           </div>
 
           {/* Enhanced Avatar/Image */}
-          <div className="flex justify-center lg:justify-end fade-in-delay-2">
+            <div className="flex justify-center lg:justify-end fade-in-delay-2">
             <div className="relative">
-              <div className="absolute inset-0 bg-gradient-electric rounded-full blur-3xl opacity-40 scale-125 animate-pulse-glow"></div>
-              <div className="absolute inset-0 bg-gradient-aurora rounded-full blur-2xl opacity-20 scale-110 animate-pulse" style={{ animationDelay: '1s' }}></div>
-              <div className="relative w-80 h-80 md:w-96 md:h-96 lg:w-[28rem] lg:h-[28rem] rounded-full overflow-hidden electric-border hover:shadow-aurora transition-all duration-700 hover:scale-105 group">
+              <div className="absolute inset-0 bg-gradient-luxury rounded-full blur-3xl opacity-50 scale-125 animate-pulse-glow"></div>
+              <div className="absolute inset-0 bg-gradient-mesh rounded-full blur-2xl opacity-30 scale-110 animate-pulse" style={{ animationDelay: '2s' }}></div>
+              <div className="absolute inset-0 bg-gradient-electric rounded-full blur-xl opacity-20 scale-105 animate-pulse" style={{ animationDelay: '4s' }}></div>
+              <div className="relative w-80 h-80 md:w-96 md:h-96 lg:w-[32rem] lg:h-[32rem] rounded-full overflow-hidden electric-border hover:shadow-luxury transition-all duration-700 hover:scale-105 group">
                 <img 
                   src={heroAvatar} 
                   alt="Aditya - Java Full Stack Developer"
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-electric opacity-0 group-hover:opacity-10 transition-opacity duration-500"></div>
+                <div className="absolute inset-0 bg-gradient-luxury opacity-0 group-hover:opacity-15 transition-opacity duration-500"></div>
+                <div className="absolute inset-0 ring-4 ring-primary/20 ring-offset-4 ring-offset-background rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
               </div>
-              {/* Enhanced Floating Elements */}
-              <div className="absolute -top-6 -right-6 w-20 h-20 bg-gradient-cta rounded-2xl electric-border flex items-center justify-center animate-float shadow-electric">
-                <span className="text-3xl">☕</span>
+              {/* Premium Floating Elements */}
+              <div className="absolute -top-8 -right-8 w-24 h-24 luxury-glass rounded-3xl flex items-center justify-center animate-float shadow-glow-gold">
+                <span className="text-4xl">☕</span>
               </div>
-              <div className="absolute -bottom-6 -left-6 w-20 h-20 bg-gradient-electric rounded-2xl electric-border flex items-center justify-center animate-float shadow-aurora" style={{ animationDelay: '1s' }}>
-                <span className="text-3xl">🚀</span>
+              <div className="absolute -bottom-8 -left-8 w-24 h-24 luxury-glass rounded-3xl flex items-center justify-center animate-float shadow-glow" style={{ animationDelay: '2s' }}>
+                <span className="text-4xl">🚀</span>
               </div>
-              <div className="absolute top-1/2 -right-8 w-16 h-16 bg-gradient-aurora rounded-xl electric-border flex items-center justify-center animate-float shadow-glow" style={{ animationDelay: '2s' }}>
-                <span className="text-2xl">💻</span>
+              <div className="absolute top-1/2 -right-10 w-20 h-20 luxury-glass rounded-2xl flex items-center justify-center animate-float shadow-glow-accent" style={{ animationDelay: '4s' }}>
+                <span className="text-3xl">💻</span>
               </div>
-              <div className="absolute top-1/2 -left-8 w-16 h-16 bg-gradient-primary rounded-xl electric-border flex items-center justify-center animate-float shadow-glow-accent" style={{ animationDelay: '3s' }}>
-                <span className="text-2xl">⚡</span>
+              <div className="absolute top-1/2 -left-10 w-20 h-20 luxury-glass rounded-2xl flex items-center justify-center animate-float shadow-mesh" style={{ animationDelay: '6s' }}>
+                <span className="text-3xl">⚡</span>
+              </div>
+              <div className="absolute top-1/4 -right-6 w-16 h-16 luxury-glass rounded-xl flex items-center justify-center animate-float shadow-glow" style={{ animationDelay: '8s' }}>
+                <span className="text-2xl">🎯</span>
+              </div>
+              <div className="absolute bottom-1/4 -left-6 w-16 h-16 luxury-glass rounded-xl flex items-center justify-center animate-float shadow-glow-accent" style={{ animationDelay: '10s' }}>
+                <span className="text-2xl">✨</span>
               </div>
             </div>
           </div>

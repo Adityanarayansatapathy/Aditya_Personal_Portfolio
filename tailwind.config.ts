@@ -68,10 +68,15 @@ export default {
 				'gradient-hero': 'var(--gradient-hero)',
 				'gradient-card': 'var(--gradient-card)',
 				'gradient-text': 'var(--gradient-text)',
+				'gradient-luxury': 'var(--gradient-luxury)',
+				'gradient-mesh': 'var(--gradient-mesh)',
 			},
 			boxShadow: {
 				'glow': 'var(--shadow-glow)',
 				'glow-accent': 'var(--shadow-glow-accent)',
+				'glow-gold': 'var(--shadow-glow-gold)',
+				'luxury': 'var(--shadow-luxury)',
+				'mesh': 'var(--shadow-mesh)',
 			},
 			borderRadius: {
 				lg: 'var(--radius)',
