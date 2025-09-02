@@ -2,8 +2,14 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Github, GitBranch, Star, Users, Code, Calendar, TrendingUp, Award } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line, Area, AreaChart } from 'recharts';
+import { useCountAnimation } from '@/hooks/useCountAnimation';
 
 const GitHubStats = () => {
+  // Animated counters for stats
+  const reposCount = useCountAnimation({ end: 42, duration: 2000, delay: 200 });
+  const starsCount = useCountAnimation({ end: 234, duration: 2500, delay: 400 });
+  const commitsCount = useCountAnimation({ end: 1256, duration: 3000, delay: 600 });
+  const streakCount = useCountAnimation({ end: 23, duration: 1500, delay: 800 });
   const contributionData = [
     { month: 'Jan', commits: 45, pullRequests: 12, issues: 8 },
     { month: 'Feb', commits: 52, pullRequests: 15, issues: 10 },
@@ -132,7 +138,12 @@ const GitHubStats = () => {
           <Card className="luxury-glass premium-card-hover text-center">
             <CardContent className="p-6">
               <Github className="w-8 h-8 text-primary mx-auto mb-2" />
-              <div className="text-2xl font-bold text-primary mb-1">{githubStats.totalRepos}</div>
+              <div 
+                ref={reposCount.elementRef}
+                className="text-2xl font-bold text-primary mb-1 tabular-nums"
+              >
+                {reposCount.count}
+              </div>
               <div className="text-sm text-muted-foreground">Repositories</div>
             </CardContent>
           </Card>
@@ -140,7 +151,12 @@ const GitHubStats = () => {
           <Card className="luxury-glass premium-card-hover text-center">
             <CardContent className="p-6">
               <Star className="w-8 h-8 text-yellow-500 mx-auto mb-2" />
-              <div className="text-2xl font-bold text-primary mb-1">{githubStats.totalStars}</div>
+              <div 
+                ref={starsCount.elementRef}
+                className="text-2xl font-bold text-primary mb-1 tabular-nums"
+              >
+                {starsCount.count}
+              </div>
               <div className="text-sm text-muted-foreground">Total Stars</div>
             </CardContent>
           </Card>
@@ -148,7 +164,12 @@ const GitHubStats = () => {
           <Card className="luxury-glass premium-card-hover text-center">
             <CardContent className="p-6">
               <GitBranch className="w-8 h-8 text-green-500 mx-auto mb-2" />
-              <div className="text-2xl font-bold text-primary mb-1">{githubStats.totalCommits}</div>
+              <div 
+                ref={commitsCount.elementRef}
+                className="text-2xl font-bold text-primary mb-1 tabular-nums"
+              >
+                {commitsCount.count.toLocaleString()}
+              </div>
               <div className="text-sm text-muted-foreground">Commits</div>
             </CardContent>
           </Card>
@@ -156,7 +177,12 @@ const GitHubStats = () => {
           <Card className="luxury-glass premium-card-hover text-center">
             <CardContent className="p-6">
               <TrendingUp className="w-8 h-8 text-blue-500 mx-auto mb-2" />
-              <div className="text-2xl font-bold text-primary mb-1">{githubStats.currentStreak}</div>
+              <div 
+                ref={streakCount.elementRef}
+                className="text-2xl font-bold text-primary mb-1 tabular-nums"
+              >
+                {streakCount.count}
+              </div>
               <div className="text-sm text-muted-foreground">Day Streak</div>
             </CardContent>
           </Card>
