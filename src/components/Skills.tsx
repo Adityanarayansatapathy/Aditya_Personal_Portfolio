@@ -18,6 +18,7 @@ import {
   Target
 } from 'lucide-react';
 import { PieChart, Pie, Cell, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar } from 'recharts';
+import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
 
 const Skills = () => {
   const [activeCategory, setActiveCategory] = useState('all');
@@ -121,6 +122,14 @@ const Skills = () => {
 
   const COLORS = ['#3B82F6', '#8B5CF6', '#06B6D4', '#F59E0B', '#10B981'];
 
+  // Career highlights data
+  const careerHighlights = [
+    { name: 'Projects Completed', value: 15, color: '#3B82F6' },
+    { name: 'Client Satisfaction', value: 98, color: '#10B981' },
+    { name: 'Code Quality Score', value: 92, color: '#8B5CF6' },
+    { name: 'Team Collaboration', value: 95, color: '#F59E0B' }
+  ];
+
   return (
     <section id="skills" className="py-20 relative">
       <div className="container mx-auto px-4">
@@ -135,79 +144,84 @@ const Skills = () => {
 
         {/* Skills Analytics Dashboard */}
         <div className="grid lg:grid-cols-2 gap-8 mb-16 fade-in-delay-1">
-          {/* Pie Chart - Skills Distribution */}
+          {/* Skills Distribution Chart */}
           <Card className="luxury-glass premium-card-hover electric-border">
             <CardContent className="p-8">
               <div className="flex items-center mb-6">
                 <Target className="w-6 h-6 text-primary mr-3" />
                 <h3 className="text-2xl font-bold gradient-text">Skills Distribution</h3>
               </div>
-              <div className="h-80">
+              <ChartContainer
+                config={{
+                  backend: { label: "Backend", color: "hsl(var(--chart-1))" },
+                  frontend: { label: "Frontend", color: "hsl(var(--chart-2))" },
+                  database: { label: "Database", color: "hsl(var(--chart-3))" },
+                  cloud: { label: "Cloud & DevOps", color: "hsl(var(--chart-4))" },
+                  tools: { label: "Tools", color: "hsl(var(--chart-5))" }
+                }}
+                className="h-[300px]"
+              >
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart>
                     <Pie
                       data={skillCategoryData}
                       cx="50%"
                       cy="50%"
-                      labelLine={false}
-                      label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
-                      outerRadius={100}
-                      fill="#8884d8"
+                      innerRadius={60}
+                      outerRadius={120}
+                      paddingAngle={5}
                       dataKey="value"
-                      animationBegin={0}
-                      animationDuration={1500}
+                      label={({ name, percent }) => `${name}\n${(percent * 100).toFixed(0)}%`}
+                      labelLine={false}
                     >
                       {skillCategoryData.map((entry, index) => (
-                        <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                        <Cell key={`cell-${index}`} fill={entry.color} />
                       ))}
                     </Pie>
-                    <Tooltip 
-                      contentStyle={{ 
-                        backgroundColor: 'hsl(var(--card))', 
-                        border: '1px solid hsl(var(--border))',
-                        borderRadius: '8px'
-                      }} 
-                    />
+                    <ChartTooltip content={<ChartTooltipContent />} />
                   </PieChart>
                 </ResponsiveContainer>
-              </div>
+              </ChartContainer>
             </CardContent>
           </Card>
 
-          {/* Experience Timeline Bar Chart */}
+          {/* Career Highlights Chart */}
           <Card className="luxury-glass premium-card-hover electric-border">
             <CardContent className="p-8">
               <div className="flex items-center mb-6">
-                <TrendingUp className="w-6 h-6 text-primary mr-3" />
-                <h3 className="text-2xl font-bold gradient-text">Experience & Proficiency</h3>
+                <Award className="w-6 h-6 text-primary mr-3" />
+                <h3 className="text-2xl font-bold gradient-text">Career Highlights</h3>
               </div>
-              <div className="h-80">
+              <ChartContainer
+                config={{
+                  projects: { label: "Projects", color: "hsl(var(--chart-1))" },
+                  satisfaction: { label: "Satisfaction", color: "hsl(var(--chart-2))" },
+                  quality: { label: "Quality", color: "hsl(var(--chart-3))" },
+                  collaboration: { label: "Collaboration", color: "hsl(var(--chart-4))" }
+                }}
+                className="h-[300px]"
+              >
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={experienceData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                    <XAxis 
-                      dataKey="name" 
-                      stroke="hsl(var(--muted-foreground))"
-                      fontSize={12}
-                    />
-                    <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} />
-                    <Tooltip 
-                      contentStyle={{ 
-                        backgroundColor: 'hsl(var(--card))', 
-                        border: '1px solid hsl(var(--border))',
-                        borderRadius: '8px'
-                      }} 
-                    />
-                    <Bar dataKey="level" fill="url(#colorGradient)" radius={[4, 4, 0, 0]} />
-                    <defs>
-                      <linearGradient id="colorGradient" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#3B82F6" stopOpacity={0.8}/>
-                        <stop offset="95%" stopColor="#8B5CF6" stopOpacity={0.6}/>
-                      </linearGradient>
-                    </defs>
-                  </BarChart>
+                  <PieChart>
+                    <Pie
+                      data={careerHighlights}
+                      cx="50%"
+                      cy="50%"
+                      innerRadius={50}
+                      outerRadius={110}
+                      paddingAngle={3}
+                      dataKey="value"
+                      label={({ name, value }) => `${name}: ${value}${name.includes('Score') || name.includes('Satisfaction') || name.includes('Collaboration') ? '%' : ''}`}
+                      labelLine={false}
+                    >
+                      {careerHighlights.map((entry, index) => (
+                        <Cell key={`cell-${index}`} fill={entry.color} />
+                      ))}
+                    </Pie>
+                    <ChartTooltip content={<ChartTooltipContent />} />
+                  </PieChart>
                 </ResponsiveContainer>
-              </div>
+              </ChartContainer>
             </CardContent>
           </Card>
         </div>
@@ -313,7 +327,7 @@ const Skills = () => {
           })}
         </div>
 
-        {/* Skills Grid */}
+        {/* Skills Grid - Individual Donut Charts */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 fade-in-delay-2">
           {filteredSkills.map((skill, index) => (
             <Card 
@@ -334,26 +348,37 @@ const Skills = () => {
                       </Badge>
                     </div>
                   </div>
-                  <span className="text-sm font-bold text-primary">
-                    {skill.level}%
-                  </span>
                 </div>
 
-                {/* Progress Bar */}
-                <div className="space-y-2">
-                  <div className="w-full bg-muted rounded-full h-2 overflow-hidden">
-                    <div 
-                      className="h-full bg-gradient-primary rounded-full transition-all duration-1000 ease-out"
-                      style={{ 
-                        width: `${skill.level}%`,
-                        animationDelay: `${index * 0.1}s`
-                      }}
-                    ></div>
+                {/* Individual Donut Chart */}
+                <div className="relative h-32 mb-4">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <PieChart>
+                      <Pie
+                        data={[
+                          { name: 'Proficiency', value: skill.level, fill: '#3B82F6' },
+                          { name: 'Remaining', value: 100 - skill.level, fill: '#E5E7EB' }
+                        ]}
+                        cx="50%"
+                        cy="50%"
+                        innerRadius={30}
+                        outerRadius={50}
+                        startAngle={90}
+                        endAngle={450}
+                        dataKey="value"
+                      >
+                        <Cell key="proficiency" fill="#3B82F6" />
+                        <Cell key="remaining" fill="hsl(var(--muted))" />
+                      </Pie>
+                    </PieChart>
+                  </ResponsiveContainer>
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <span className="text-lg font-bold text-primary">{skill.level}%</span>
                   </div>
-                  <div className="flex justify-between text-xs text-muted-foreground">
-                    <span>Beginner</span>
-                    <span>Expert</span>
-                  </div>
+                </div>
+
+                <div className="text-center">
+                  <div className="text-xs text-muted-foreground">Proficiency Level</div>
                 </div>
               </CardContent>
             </Card>

@@ -1,6 +1,8 @@
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Star, Quote, Linkedin, Building } from 'lucide-react';
+import { Star, Quote, Linkedin, Building, TrendingUp, Award, Users } from 'lucide-react';
+import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts';
+import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
 
 const Testimonials = () => {
   const testimonials = [
@@ -66,6 +68,27 @@ const Testimonials = () => {
     }
   ];
 
+  // Dynamic pie chart data for testimonials analysis
+  const testimonialAnalytics = [
+    { name: 'Excellent', value: 75, color: '#10B981' },
+    { name: 'Very Good', value: 20, color: '#3B82F6' },
+    { name: 'Good', value: 5, color: '#F59E0B' }
+  ];
+
+  const projectTypeDistribution = [
+    { name: 'Enterprise Systems', value: 40, color: '#8B5CF6' },
+    { name: 'Web Applications', value: 35, color: '#3B82F6' },
+    { name: 'API Development', value: 15, color: '#06B6D4' },
+    { name: 'Microservices', value: 10, color: '#F59E0B' }
+  ];
+
+  const clientSectorAnalysis = [
+    { name: 'Tech Companies', value: 45, color: '#3B82F6' },
+    { name: 'Financial Services', value: 25, color: '#10B981' },
+    { name: 'Healthcare', value: 15, color: '#F59E0B' },
+    { name: 'Construction', value: 15, color: '#8B5CF6' }
+  ];
+
   const stats = [
     {
       value: '98%',
@@ -110,6 +133,125 @@ const Testimonials = () => {
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             What colleagues and clients say about working with me
           </p>
+        </div>
+
+        {/* Testimonials Analytics Dashboard */}
+        <div className="grid lg:grid-cols-3 gap-8 mb-16 fade-in-delay-1">
+          {/* Feedback Quality Distribution */}
+          <Card className="luxury-glass premium-card-hover electric-border">
+            <CardContent className="p-6">
+              <div className="flex items-center mb-4">
+                <Award className="w-5 h-5 text-primary mr-2" />
+                <h3 className="text-lg font-bold gradient-text">Feedback Quality</h3>
+              </div>
+              <ChartContainer
+                config={{
+                  excellent: { label: "Excellent", color: "hsl(var(--chart-1))" },
+                  verygood: { label: "Very Good", color: "hsl(var(--chart-2))" },
+                  good: { label: "Good", color: "hsl(var(--chart-3))" }
+                }}
+                className="h-[200px]"
+              >
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie
+                      data={testimonialAnalytics}
+                      cx="50%"
+                      cy="50%"
+                      innerRadius={40}
+                      outerRadius={80}
+                      paddingAngle={5}
+                      dataKey="value"
+                      label={({ value }) => `${value}%`}
+                    >
+                      {testimonialAnalytics.map((entry, index) => (
+                        <Cell key={`cell-${index}`} fill={entry.color} />
+                      ))}
+                    </Pie>
+                    <ChartTooltip content={<ChartTooltipContent />} />
+                  </PieChart>
+                </ResponsiveContainer>
+              </ChartContainer>
+            </CardContent>
+          </Card>
+
+          {/* Project Types */}
+          <Card className="luxury-glass premium-card-hover electric-border">
+            <CardContent className="p-6">
+              <div className="flex items-center mb-4">
+                <TrendingUp className="w-5 h-5 text-primary mr-2" />
+                <h3 className="text-lg font-bold gradient-text">Project Types</h3>
+              </div>
+              <ChartContainer
+                config={{
+                  enterprise: { label: "Enterprise", color: "hsl(var(--chart-1))" },
+                  web: { label: "Web Apps", color: "hsl(var(--chart-2))" },
+                  api: { label: "APIs", color: "hsl(var(--chart-3))" },
+                  microservices: { label: "Microservices", color: "hsl(var(--chart-4))" }
+                }}
+                className="h-[200px]"
+              >
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie
+                      data={projectTypeDistribution}
+                      cx="50%"
+                      cy="50%"
+                      innerRadius={40}
+                      outerRadius={80}
+                      paddingAngle={3}
+                      dataKey="value"
+                      label={({ value }) => `${value}%`}
+                    >
+                      {projectTypeDistribution.map((entry, index) => (
+                        <Cell key={`cell-${index}`} fill={entry.color} />
+                      ))}
+                    </Pie>
+                    <ChartTooltip content={<ChartTooltipContent />} />
+                  </PieChart>
+                </ResponsiveContainer>
+              </ChartContainer>
+            </CardContent>
+          </Card>
+
+          {/* Client Sectors */}
+          <Card className="luxury-glass premium-card-hover electric-border">
+            <CardContent className="p-6">
+              <div className="flex items-center mb-4">
+                <Users className="w-5 h-5 text-primary mr-2" />
+                <h3 className="text-lg font-bold gradient-text">Client Sectors</h3>
+              </div>
+              <ChartContainer
+                config={{
+                  tech: { label: "Tech", color: "hsl(var(--chart-1))" },
+                  finance: { label: "Finance", color: "hsl(var(--chart-2))" },
+                  healthcare: { label: "Healthcare", color: "hsl(var(--chart-3))" },
+                  construction: { label: "Construction", color: "hsl(var(--chart-4))" }
+                }}
+                className="h-[200px]"
+              >
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie
+                      data={clientSectorAnalysis}
+                      cx="50%"
+                      cy="50%"
+                      innerRadius={40}
+                      outerRadius={80}
+                      paddingAngle={3}
+                      dataKey="value"
+                      label={({ value }) => `${value}%`}
+                    >
+                      {clientSectorAnalysis.map((entry, index) => (
+                        <Cell key={`cell-${index}`} fill={entry.color} />
+                      ))}
+                    </Pie>
+                    <ChartTooltip content={<ChartTooltipContent />} />
+                  </PieChart>
+                </ResponsiveContainer>
+              </ChartContainer>
+            </CardContent>
+          </Card>
         </div>
 
         {/* Stats Overview */}
