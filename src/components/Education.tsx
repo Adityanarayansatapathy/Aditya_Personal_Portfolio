@@ -5,11 +5,11 @@ import { Badge } from '@/components/ui/badge';
 const Education = () => {
   const education = [
     {
-      institution: 'University of Technology',
-      degree: 'Bachelor of Technology in Computer Science',
-      duration: '2018 - 2022',
-      location: 'Mumbai, India',
-      grade: 'CGPA: 8.7/10',
+      institution: 'North Orissa University',
+      degree: 'Master Of Computer Application(MCA)',
+      duration: '2020 - 2022',
+      location: 'Odisha, India',
+      grade: 'CGPA: 9.02/10',
       type: 'Degree',
       description: 'Comprehensive computer science program covering software engineering, data structures, algorithms, database management, and web technologies.',
       subjects: [
@@ -28,12 +28,12 @@ const Education = () => {
       ]
     },
     {
-      institution: 'TechStack Institute',
-      degree: 'Java Full Stack Developer Certification',
-      duration: 'Jan 2022 - Jun 2022',
-      location: 'Online',
-      grade: 'Score: 95%',
-      type: 'Certification',
+      institution: 'Utkal University',
+      degree: 'Bachelor Of Computer Science(Bsc.CS)',
+      duration: '2017 - 2020',
+      location: 'Odisha,India',
+      grade: 'Score: 8.66/10',
+      type: 'Degree',
       description: 'Intensive 6-month full-stack development program focusing on Java ecosystem, Spring framework, frontend technologies, and industry best practices.',
       subjects: [
         'Core Java & Advanced Java',
@@ -304,7 +304,7 @@ const Education = () => {
             </h3>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
               <div className="text-center">
-                <div className="text-3xl font-bold text-primary mb-2">4+</div>
+                <div className="text-3xl font-bold text-primary mb-2">10+</div>
                 <div className="text-muted-foreground">Certifications</div>
               </div>
               <div className="text-center">
@@ -316,7 +316,7 @@ const Education = () => {
                 <div className="text-muted-foreground">Courses Completed</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold text-primary mb-2">8.7</div>
+                <div className="text-3xl font-bold text-primary mb-2">9.02</div>
                 <div className="text-muted-foreground">Academic CGPA</div>
               </div>
             </div>

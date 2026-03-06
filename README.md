@@ -1,4 +1,4 @@
-# Welcome to your Lovable project
+<!-- # Welcome to your Lovable project -->
 
 ## Project info
 
@@ -8,9 +8,9 @@
 
 There are several ways of editing your application.
 
-**Use Lovable**
+<!-- **Use Lovable**
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/4aaff653-2c8f-4324-9f3c-c80a771b8358) and start prompting.
+Simply visit the [Lovable Project](https://lovable.dev/projects/4aaff653-2c8f-4324-9f3c-c80a771b8358) and start prompting. -->
 
 Changes made via Lovable will be committed automatically to this repo.
 
@@ -62,7 +62,7 @@ This project is built with:
 
 ## How can I deploy this project?
 
-Simply open [Lovable](https://lovable.dev/projects/4aaff653-2c8f-4324-9f3c-c80a771b8358) and click on Share -> Publish.
+<!-- Simply open [Lovable](https://lovable.dev/projects/4aaff653-2c8f-4324-9f3c-c80a771b8358) and click on Share -> Publish.
 
 ## Can I connect a custom domain to my Lovable project?
 
@@ -70,4 +70,4 @@ Yes, you can!
 
 To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide) -->

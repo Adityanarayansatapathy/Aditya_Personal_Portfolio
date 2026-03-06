@@ -68,7 +68,7 @@ const Navbar = () => {
                 scrollToSection('#home');
               }}
             >
-              Aditya
+              Aditya !!!
             </a>
           </div>
 

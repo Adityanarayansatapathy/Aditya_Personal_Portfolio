@@ -20,6 +20,46 @@ import {
 import { PieChart, Pie, Cell, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar } from 'recharts';
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
 
+// const getSkillColor = (skill: any) => {
+//   const colorMap: Record<string, string> = {
+//     Java: '#F97316',
+//     'Spring Boot': '#22C55E',
+//     Microservices: '#3B82F6',
+//     'REST APIs': '#8B5CF6',
+//     'Spring Security': '#EF4444',
+//     'Hibernate/JPA': '#EAB308',
+
+//     Angular: '#DC2626',
+//     React: '#38BDF8',
+//     TypeScript: '#2563EB',
+//     JavaScript: '#FACC15',
+//     'HTML/CSS': '#FB923C',
+//     'Tailwind CSS': '#06B6D4',
+//     Bootstrap: '#7C3AED',
+
+//     MySQL: '#2563EB',
+//     Oracle: '#B91C1C',
+//     MongoDB: '#16A34A',
+//     Redis: '#DC2626',
+//     PostgreSQL: '#1D4ED8',
+
+//     AWS: '#F59E0B',
+//     Docker: '#0EA5E9',
+//     Jenkins: '#6B7280',
+//     Kubernetes: '#2563EB',
+
+//     Git: '#F97316',
+//     Eclipse: '#6366F1',
+//     'IntelliJ IDEA': '#000000',
+//     'VS Code': '#3B82F6',
+//     Postman: '#FB923C',
+//     Jira: '#2563EB',
+//     Maven: '#EF4444'
+//   };
+
+//   return colorMap[skill.name] || '#3B82F6';
+// };
+
 const Skills = () => {
   const [activeCategory, setActiveCategory] = useState('all');
 
@@ -32,43 +72,50 @@ const Skills = () => {
     { id: 'tools', name: 'Tools', icon: Settings }
   ];
 
-  const skills = [
-    // Backend
-    { name: 'Java', level: 95, category: 'backend', icon: '☕', color: 'bg-orange-500' },
-    { name: 'Spring Boot', level: 90, category: 'backend', icon: '🍃', color: 'bg-green-500' },
-    { name: 'Microservices', level: 85, category: 'backend', icon: '🔧', color: 'bg-blue-500' },
-    { name: 'REST APIs', level: 90, category: 'backend', icon: '🌐', color: 'bg-purple-500' },
-    { name: 'Spring Security', level: 80, category: 'backend', icon: '🔒', color: 'bg-red-500' },
-    { name: 'Hibernate/JPA', level: 85, category: 'backend', icon: '🗄️', color: 'bg-yellow-500' },
+ const skills = [
+  // Backend
+  { name: 'Java', level: 95, category: 'backend', icon: '☕', color: 'bg-orange-500' },
+  { name: 'Spring Boot', level: 90, category: 'backend', icon: '🌱', color: 'bg-green-500' },
+  { name: 'Microservices', level: 85, category: 'backend', icon: '🔗', color: 'bg-blue-500' },
+  { name: 'REST APIs', level: 90, category: 'backend', icon: '🌐', color: 'bg-purple-500' },
+  { name: 'Spring Security', level: 80, category: 'backend', icon: '🛡️', color: 'bg-red-500' },
+  { name: 'Hibernate/JPA', level: 85, category: 'backend', icon: '🗄️', color: 'bg-yellow-500' },
 
-    // Frontend
-    { name: 'Angular', level: 88, category: 'frontend', icon: '🅰️', color: 'bg-red-600' },
-    { name: 'React', level: 85, category: 'frontend', icon: '⚛️', color: 'bg-blue-400' },
-    { name: 'TypeScript', level: 90, category: 'frontend', icon: '📘', color: 'bg-blue-600' },
-    { name: 'HTML/CSS', level: 92, category: 'frontend', icon: '🎨', color: 'bg-orange-400' },
-    { name: 'Tailwind CSS', level: 85, category: 'frontend', icon: '💨', color: 'bg-cyan-500' },
-    { name: 'Bootstrap', level: 80, category: 'frontend', icon: '🅱️', color: 'bg-purple-600' },
+  // Frontend
+  { name: 'Angular', level: 88, category: 'frontend', icon: '🅰️', color: 'bg-red-600' },
+  { name: 'React', level: 85, category: 'frontend', icon: '⚛️', color: 'bg-blue-400' },
+  { name: 'TypeScript', level: 90, category: 'frontend', icon: '📘', color: 'bg-blue-600' },
+  { name: 'JavaScript', level: 90, category: 'frontend', icon: '📜', color: 'bg-yellow-400' },
+  { name: 'HTML/CSS', level: 92, category: 'frontend', icon: '🎨', color: 'bg-orange-400' },
+  { name: 'Tailwind CSS', level: 85, category: 'frontend', icon: '💨', color: 'bg-cyan-500' },
+  { name: 'Bootstrap', level: 80, category: 'frontend', icon: '📚', color: 'bg-purple-600' },
 
-    // Database
-    { name: 'MySQL', level: 90, category: 'database', icon: '🐬', color: 'bg-blue-700' },
-    { name: 'Oracle', level: 75, category: 'database', icon: '🔺', color: 'bg-red-700' },
-    { name: 'MongoDB', level: 70, category: 'database', icon: '🍃', color: 'bg-green-600' },
-    { name: 'Redis', level: 65, category: 'database', icon: '⚡', color: 'bg-red-600' },
+  // Database
+  { name: 'MySQL', level: 90, category: 'database', icon: '🐬', color: 'bg-blue-700' },
+  { name: 'Oracle', level: 75, category: 'database', icon: '🏛️', color: 'bg-red-700' },
+  { name: 'MongoDB', level: 70, category: 'database', icon: '🍃', color: 'bg-green-600' },
+  { name: 'Redis', level: 65, category: 'database', icon: '🧩', color: 'bg-red-600' },
+  { name: 'PostgreSQL', level: 75, category: 'database', icon: '🗄️', color: 'bg-blue-700' },
 
-    // Cloud & DevOps
-    { name: 'AWS', level: 75, category: 'cloud', icon: '☁️', color: 'bg-orange-600' },
-    { name: 'Docker', level: 80, category: 'cloud', icon: '🐳', color: 'bg-blue-500' },
-    { name: 'Jenkins', level: 70, category: 'cloud', icon: '⚙️', color: 'bg-gray-600' },
-    { name: 'Kubernetes', level: 65, category: 'cloud', icon: '☸️', color: 'bg-blue-600' },
+  // Cloud & DevOps
+  { name: 'AWS', level: 75, category: 'cloud', icon: '☁️', color: 'bg-orange-600' },
+  { name: 'Docker', level: 80, category: 'cloud', icon: '🐳', color: 'bg-blue-500' },
+  { name: 'Jenkins', level: 70, category: 'cloud', icon: '🤖', color: 'bg-gray-600' },
+  { name: 'Kubernetes', level: 65, category: 'cloud', icon: '☸️', color: 'bg-blue-600' },
 
-    // Tools
-    { name: 'Git', level: 90, category: 'tools', icon: '📱', color: 'bg-orange-500' },
-    { name: 'IntelliJ IDEA', level: 95, category: 'tools', icon: '💡', color: 'bg-black' },
-    { name: 'VS Code', level: 90, category: 'tools', icon: '💻', color: 'bg-blue-500' },
-    { name: 'Postman', level: 85, category: 'tools', icon: '📮', color: 'bg-orange-500' },
-    { name: 'Jira', level: 75, category: 'tools', icon: '📋', color: 'bg-blue-600' },
-    { name: 'Maven', level: 85, category: 'tools', icon: '📦', color: 'bg-red-500' }
-  ];
+  // Tools
+  { name: 'Git', level: 90, category: 'tools', icon: '🔧', color: 'bg-orange-500' },
+  { name: 'Eclipse', level: 85, category: 'tools', icon: '💻', color: 'bg-indigo-600' },
+  { name: 'IntelliJ IDEA', level: 95, category: 'tools', icon: '🧠', color: 'bg-black' },
+  { name: 'VS Code', level: 90, category: 'tools', icon: '📝', color: 'bg-blue-500' },
+  { name: 'Postman', level: 85, category: 'tools', icon: '📮', color: 'bg-orange-500' },
+  { name: 'Jira', level: 75, category: 'tools', icon: '📊', color: 'bg-blue-600' },
+  { name: 'Maven', level: 85, category: 'tools', icon: '⚙️', color: 'bg-red-500' },
+  { name: 'GitHub Copilot', level: 85, category: 'ai-tools', icon: '🤖', color: 'bg-gray-900' },
+{ name: 'Figma AI', level: 80, category: 'ai-tools', icon: '🎨', color: 'bg-purple-500' },
+{ name: 'Vercel', level: 90, category: 'ai-tools', icon: '▲', color: 'bg-black' }
+];
+
 
   // Data for pie charts
   const skillCategoryData = [
@@ -89,8 +136,8 @@ const Skills = () => {
   ];
 
   const radarData = [
-    { skill: 'Backend Development', A: 95, fullMark: 100 },
-    { skill: 'Frontend Development', A: 85, fullMark: 100 },
+    { skill: 'Frontend Development', A: 95, fullMark: 100 },
+    { skill: 'Backend Development', A: 85, fullMark: 100 },
     { skill: 'Database Design', A: 90, fullMark: 100 },
     { skill: 'Cloud Services', A: 75, fullMark: 100 },
     { skill: 'System Architecture', A: 80, fullMark: 100 },
@@ -98,11 +145,16 @@ const Skills = () => {
   ];
 
   const proficiencyData = [
-    { category: 'Java Ecosystem', skills: ['Core Java', 'Spring Boot', 'Hibernate'], proficiency: 95 },
-    { category: 'Frontend Technologies', skills: ['Angular', 'React', 'TypeScript'], proficiency: 85 },
-    { category: 'Database Technologies', skills: ['MySQL', 'Oracle', 'MongoDB'], proficiency: 88 },
+    { category: 'Frontend Technologies', skills: ['Angular', 'React', 'TypeScript', 'JavaScript'], proficiency: 95 },
+    { category: 'Backend Ecosystem', skills: ['Core Java', 'Spring Boot', 'Hibernate' , 'Reast APIs'], proficiency: 85 },
+    { category: 'Database Technologies', skills: ['MySQL', 'Oracle', 'MongoDB'], proficiency: 80 },
     { category: 'Cloud & DevOps', skills: ['AWS', 'Docker', 'Jenkins'], proficiency: 75 },
-    { category: 'Development Tools', skills: ['Git', 'IntelliJ', 'VS Code'], proficiency: 92 }
+    { category: 'Development Tools', skills: ['Git', 'IntelliJIdea', 'VS Code'], proficiency: 70 },
+    {
+    category: 'Other Technologies',  // You can rename this as you like
+    skills: ['Redis', 'Elasticsearch', 'Kafka', 'Maven/Gradle' , 'AI and AI tools'],
+    proficiency: 65
+    }
   ];
 
   const filteredSkills = activeCategory === 'all' 
@@ -110,7 +162,7 @@ const Skills = () => {
     : skills.filter(skill => skill.category === activeCategory);
 
   const getSkillIcon = (category: string) => {
-    const categoryIcons: { [key: string]: any } = {
+    const categoryIcons: { [key: string]: unknown } = {
       backend: Server,
       frontend: Globe,
       database: Database,

@@ -12,21 +12,21 @@ const Footer = () => {
     {
       name: 'GitHub',
       icon: Github,
-      href: 'https://github.com/aditya',
+      href: 'https://github.com/Adityanarayansatapathy',
       color: 'hover:text-gray-400'
     },
     {
       name: 'LinkedIn',
       icon: Linkedin,
-      href: 'https://linkedin.com/in/aditya-developer',
+      href: 'https://www.linkedin.com/in/aditya-s-6078a6224',
       color: 'hover:text-blue-400'
     },
-    {
-      name: 'Email',
-      icon: Mail,
-      href: 'mailto:aditya.developer@email.com',
-      color: 'hover:text-red-400'
-    }
+   {
+  name: 'Email',
+  icon: Mail,
+  href: 'https://mail.google.com/mail/?view=cm&fs=1&to=adityasachikanta12@gmail.com',
+  color: 'hover:text-red-500'
+}
   ];
 
   const quickLinks = [
@@ -71,7 +71,7 @@ const Footer = () => {
                     <Button 
                       onClick={() => {
                         const link = document.createElement('a');
-                        link.href = '/Aditya_Resume.pdf';
+                        link.href = 'https://drive.google.com/file/d/1yolxRQr1r_JQ-KaL6tGLGtD35eVDr25X/view?usp=drive_link';
                         link.download = 'Aditya_Resume.pdf';
                         link.click();
                       }}
@@ -115,13 +115,13 @@ const Footer = () => {
                 <div>
                   <p className="text-muted-foreground">
                     <span className="font-medium">Email:</span><br />
-                    aditya.developer@email.com
+                    adityasachikanta12@gmail.com
                   </p>
                 </div>
                 <div>
                   <p className="text-muted-foreground">
                     <span className="font-medium">Location:</span><br />
-                    Bangalore, India
+                    Odisha, India
                   </p>
                 </div>
                 <div>

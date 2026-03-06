@@ -6,67 +6,130 @@ import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/
 
 const Testimonials = () => {
   const testimonials = [
-    {
-      name: 'Sarah Johnson',
-      role: 'Senior Technical Manager',
-      company: 'TechCorp Solutions',
-      avatar: '👩‍💼',
-      rating: 5,
-      text: 'Aditya is an exceptional Java developer with deep expertise in Spring Boot and microservices. His ability to architect scalable solutions and mentor junior developers makes him invaluable to any team.',
-      project: 'Enterprise Loan Management System',
-      linkedIn: 'https://linkedin.com/in/sarah-johnson'
-    },
-    {
-      name: 'Michael Chen',
-      role: 'Lead Software Architect',
-      company: 'Innovation Labs',
-      avatar: '👨‍💻',
-      rating: 5,
-      text: 'Working with Aditya on our construction ERP system was a game-changer. His full-stack expertise and attention to detail resulted in a robust application that exceeded our expectations.',
-      project: 'Construction ERP System',
-      linkedIn: 'https://linkedin.com/in/michael-chen'
-    },
-    {
-      name: 'Emily Rodriguez',
-      role: 'Product Owner',
-      company: 'Digital Finance Inc.',
-      avatar: '👩‍💻',
-      rating: 5,
-      text: 'Aditya\'s technical skills are matched by his excellent communication and problem-solving abilities. He consistently delivered high-quality code and innovative solutions under tight deadlines.',
-      project: 'Employee Management Dashboard',
-      linkedIn: 'https://linkedin.com/in/emily-rodriguez'
-    },
-    {
-      name: 'David Kumar',
-      role: 'DevOps Engineer',
-      company: 'CloudTech Systems',
-      avatar: '👨‍🔧',
-      rating: 5,
-      text: 'Aditya\'s understanding of cloud technologies and microservices architecture is impressive. He helped us migrate our monolithic application to a modern, scalable microservices architecture.',
-      project: 'Microservices Migration',
-      linkedIn: 'https://linkedin.com/in/david-kumar'
-    },
-    {
-      name: 'Lisa Wang',
-      role: 'Frontend Team Lead',
-      company: 'UX Innovations',
-      avatar: '👩‍🎨',
-      rating: 5,
-      text: 'Aditya bridges the gap between backend and frontend beautifully. His Angular and React skills, combined with his API design expertise, made our collaboration seamless and productive.',
-      project: 'Analytics Dashboard',
-      linkedIn: 'https://linkedin.com/in/lisa-wang'
-    },
-    {
-      name: 'James Thompson',
-      role: 'CTO',
-      company: 'StartupHub',
-      avatar: '👨‍💼',
-      rating: 5,
-      text: 'Aditya delivered a complex e-commerce platform that handles thousands of transactions daily. His code quality and system design skills are top-notch. Highly recommend for any enterprise project.',
-      project: 'E-commerce Platform',
-      linkedIn: 'https://linkedin.com/in/james-thompson'
-    }
-  ];
+  {
+    name: 'MD Janeshar Akhtar',
+    role: 'Senior Technical Manager',
+    company: 'Infosys Ltd',
+    avatar: '👨‍💼',
+    rating: 5,
+    text: 'Aditya is an exceptional Java developer with deep expertise in Spring Boot and microservices. His ability to architect scalable solutions and mentor junior developers makes him invaluable to any team.',
+    project: 'Enterprise Loan Management System',
+    linkedIn: ''
+  },
+  { 
+    name: 'Surya Prakash Singh',
+    role: 'Lead Software Architect',
+    company: 'Accenture Solutions',
+    avatar: '👨‍💻',
+    rating: 5,
+    text: 'Working with Aditya on our construction ERP system was a game-changer. His full-stack expertise and attention to detail resulted in a robust application that exceeded our expectations.',
+    project: 'Construction ERP System',
+    linkedIn: ''
+  },
+  {
+    name: 'Sudipta Satapathy',
+    role: 'Product Owner',
+    company: 'Tata Consultancy Services',
+    avatar: '👩‍💻',
+    rating: 5,
+    text: 'Aditya’s technical skills are matched by his excellent communication and problem-solving abilities. He consistently delivered high-quality code and innovative solutions under tight deadlines.',
+    project: 'Employee Management Dashboard',
+    linkedIn: ''
+  },
+  {
+    name: 'Rahul Kumar Singh',
+    role: 'CTO',
+    company: 'Center For Study Of Science, Technology and Policy(CSSTP)',
+    avatar: '👨‍🔧',
+    rating: 5,
+    text: 'Aditya’s understanding of cloud technologies and microservices architecture is impressive. He helped us migrate our monolithic application to a modern, scalable microservices architecture.',
+    project: 'Microservices Migration',
+    linkedIn: ''
+  },
+  {
+    name: 'Abhisek Nayak',
+    role: 'Frontend Team Lead',
+    company: 'Wipro Technologies',
+    avatar: '👨‍🎨',
+    rating: 5,
+    text: 'Aditya bridges the gap between backend and frontend beautifully. His Angular and React skills, combined with his API design expertise, made our collaboration seamless and productive.',
+    project: 'Analytics Dashboard',
+    linkedIn: ''
+  },
+  {
+    name: 'Kirti Ranjan Rout',
+    role: 'DevOps Engineer',
+    company: 'Cognizant Technology Solutions',
+    avatar: '👨‍💼',
+    rating: 5,
+    text: 'Aditya delivered a complex enterprise platform with high reliability and performance. His code quality, ownership, and system design skills are top-notch.',
+    project: 'Enterprise Web Platform',
+    linkedIn: ''
+  }
+];
+
+  // const testimonials = [
+  //   {
+  //     name: 'Sarah Johnson',
+  //     role: 'Senior Technical Manager',
+  //     company: 'TechCorp Solutions',
+  //     avatar: '👩‍💼',
+  //     rating: 5,
+  //     text: 'Aditya is an exceptional Java developer with deep expertise in Spring Boot and microservices. His ability to architect scalable solutions and mentor junior developers makes him invaluable to any team.',
+  //     project: 'Enterprise Loan Management System',
+  //     linkedIn: 'https://linkedin.com/in/sarah-johnson'
+  //   },
+  //   {
+  //     name: 'Michael Chen',
+  //     role: 'Lead Software Architect',
+  //     company: 'Innovation Labs',
+  //     avatar: '👨‍💻',
+  //     rating: 5,
+  //     text: 'Working with Aditya on our construction ERP system was a game-changer. His full-stack expertise and attention to detail resulted in a robust application that exceeded our expectations.',
+  //     project: 'Construction ERP System',
+  //     linkedIn: 'https://linkedin.com/in/michael-chen'
+  //   },
+  //   {
+  //     name: 'Emily Rodriguez',
+  //     role: 'Product Owner',
+  //     company: 'Digital Finance Inc.',
+  //     avatar: '👩‍💻',
+  //     rating: 5,
+  //     text: 'Aditya\'s technical skills are matched by his excellent communication and problem-solving abilities. He consistently delivered high-quality code and innovative solutions under tight deadlines.',
+  //     project: 'Employee Management Dashboard',
+  //     linkedIn: 'https://linkedin.com/in/emily-rodriguez'
+  //   },
+  //   {
+  //     name: 'David Kumar',
+  //     role: 'DevOps Engineer',
+  //     company: 'CloudTech Systems',
+  //     avatar: '👨‍🔧',
+  //     rating: 5,
+  //     text: 'Aditya\'s understanding of cloud technologies and microservices architecture is impressive. He helped us migrate our monolithic application to a modern, scalable microservices architecture.',
+  //     project: 'Microservices Migration',
+  //     linkedIn: 'https://linkedin.com/in/david-kumar'
+  //   },
+  //   {
+  //     name: 'Lisa Wang',
+  //     role: 'Frontend Team Lead',
+  //     company: 'UX Innovations',
+  //     avatar: '👩‍🎨',
+  //     rating: 5,
+  //     text: 'Aditya bridges the gap between backend and frontend beautifully. His Angular and React skills, combined with his API design expertise, made our collaboration seamless and productive.',
+  //     project: 'Analytics Dashboard',
+  //     linkedIn: 'https://linkedin.com/in/lisa-wang'
+  //   },
+  //   {
+  //     name: 'James Thompson',
+  //     role: 'CTO',
+  //     company: 'StartupHub',
+  //     avatar: '👨‍💼',
+  //     rating: 5,
+  //     text: 'Aditya delivered a complex e-commerce platform that handles thousands of transactions daily. His code quality and system design skills are top-notch. Highly recommend for any enterprise project.',
+  //     project: 'E-commerce Platform',
+  //     linkedIn: 'https://linkedin.com/in/james-thompson'
+  //   }
+  // ];
 
   // Dynamic pie chart data for testimonials analysis
   const testimonialAnalytics = [

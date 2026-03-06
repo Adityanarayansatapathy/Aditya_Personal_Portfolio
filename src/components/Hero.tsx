@@ -1,21 +1,24 @@
 import { useState, useEffect } from 'react';
+import { useMemo } from 'react';
 import { Download, Mail, Github, Linkedin, ExternalLink, Phone, MessageCircle, Twitter, Send, Code2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import heroAvatar from '@/assets/hero-avatar.jpg';
+import heroAvatar from '@/assets/Aditya_Narayan_Satapathy.png';
 
 const Hero = () => {
   const [displayText, setDisplayText] = useState('');
   const [currentSkillIndex, setCurrentSkillIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
 
-  const skills = [
-    'Java Full Stack Developer',
-    'Spring Boot Expert',
-    'Angular Developer',
-    'React Developer',
-    'Microservices Architect',
-    'Cloud Engineer'
-  ];
+ const skills = useMemo(() => [
+  'Java Full Stack Developer',
+], []);
+useEffect(() => {
+}, [skills]);
+
+  //  'Spring Boot Expert',
+  //   'Angular Frontend Developer',
+  //   'React Developer',
+  //   'Microservices Architect',
 
   useEffect(() => {
     const currentSkill = skills[currentSkillIndex];
@@ -42,8 +45,8 @@ const Hero = () => {
   const handleDownloadResume = () => {
     // In a real app, this would download the actual resume
     const link = document.createElement('a');
-    link.href = '/resume.pdf'; // You would put the actual resume file here
-    link.download = 'Aditya_Resume.pdf';
+    link.href = 'https://drive.google.com/file/d/1yolxRQr1r_JQ-KaL6tGLGtD35eVDr25X/view?usp=drive_link'; // You would put the actual resume file here
+    link.download = 'Aditya_Narayan_Satapathy_Resume.pdf';
     link.click();
   };
 
@@ -72,7 +75,7 @@ const Hero = () => {
                 👋 Hello, I'm
               </p>
               <h1 className="text-5xl md:text-7xl font-bold text-foreground fade-in-delay-2">
-                <span className="gradient-text">Aditya</span>
+                <span className="gradient-text">Mr.Aditya</span>
               </h1>
               <div className="text-2xl md:text-3xl font-semibold text-muted-foreground min-h-[2.5rem] fade-in-delay-3">
                 <span>{displayText}</span>
@@ -81,12 +84,14 @@ const Hero = () => {
             </div>
 
             <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed fade-in-delay-3">
-              Passionate Java Full Stack Developer with 2+ years of experience building 
-              scalable web applications. Specialized in Spring Boot, Angular, React, 
-              Microservices, and Cloud technologies. I love solving complex problems 
-              and creating efficient, user-friendly solutions.
+              💻 Passionate Java Full Stack Developer with 2+ years of experience in building scalable,
+               high-performance web applications. Skilled in Java, Spring Boot, Microservices, Angular, React, 
+               and Cloud technologies (AWS, Docker, Kubernetes). 
+              ⚡ Strong expertise in REST APIs, MySQL/PostgreSql databases, DevOps (CI/CD, Git, Jenkins),
+               and Agile/Scrum practices. I love solving complex problems and creating secure, 
+               user-friendly enterprise solutions with a focus on performance and scalability. 🌟
             </p>
-
+            {/* 🚀 */}
             {/* Tech Stack Tags */}
             <div className="flex flex-wrap gap-3 fade-in-delay-3">
               {['Java', 'Spring Boot', 'Angular', 'React', 'MySQL', 'Microservices', 'Cloud'].map((tech) => (
@@ -122,7 +127,7 @@ const Hero = () => {
             {/* Enhanced Social Links */}
             <div className="grid grid-cols-4 sm:flex sm:space-x-4 gap-3 pt-4 fade-in-delay-3">
               <a 
-                href="https://github.com/aditya" 
+                href="https://github.com/Adityanarayansatapathy" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="p-3 glass rounded-full text-muted-foreground hover:text-primary hover:shadow-glow transition-all hover:scale-110 transform group"
@@ -131,7 +136,7 @@ const Hero = () => {
                 <Github className="h-5 w-5 group-hover:rotate-12 transition-transform" />
               </a>
               <a 
-                href="https://linkedin.com/in/aditya-developer" 
+                href="https://www.linkedin.com/in/aditya-s-6078a6224" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="p-3 glass rounded-full text-muted-foreground hover:text-blue-400 hover:shadow-glow transition-all hover:scale-110 transform group"
@@ -140,14 +145,14 @@ const Hero = () => {
                 <Linkedin className="h-5 w-5 group-hover:scale-110 transition-transform" />
               </a>
               <a 
-                href="mailto:aditya.developer@email.com"
+                href="mailto:adityasachikanta12@gmail.com"
                 className="p-3 glass rounded-full text-muted-foreground hover:text-red-400 hover:shadow-glow transition-all hover:scale-110 transform group"
                 title="Email"
               >
                 <Mail className="h-5 w-5 group-hover:scale-110 transition-transform" />
               </a>
               <a 
-                href="tel:+919876543210"
+                href="tel:+919556277718"
                 className="p-3 glass rounded-full text-muted-foreground hover:text-green-400 hover:shadow-glow transition-all hover:scale-110 transform group"
                 title="Phone"
               >
@@ -208,7 +213,7 @@ const Hero = () => {
                 <div className="absolute inset-0 ring-4 ring-primary/20 ring-offset-4 ring-offset-background rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
               </div>
               {/* Premium Floating Elements */}
-              <div className="absolute -top-8 -right-8 w-24 h-24 luxury-glass rounded-3xl flex items-center justify-center animate-float shadow-glow-gold">
+              {/* <div className="absolute -top-8 -right-8 w-24 h-24 luxury-glass rounded-3xl flex items-center justify-center animate-float shadow-glow-gold">
                 <span className="text-4xl">☕</span>
               </div>
               <div className="absolute -bottom-8 -left-8 w-24 h-24 luxury-glass rounded-3xl flex items-center justify-center animate-float shadow-glow" style={{ animationDelay: '2s' }}>
@@ -225,7 +230,7 @@ const Hero = () => {
               </div>
               <div className="absolute bottom-1/4 -left-6 w-16 h-16 luxury-glass rounded-xl flex items-center justify-center animate-float shadow-glow-accent" style={{ animationDelay: '10s' }}>
                 <span className="text-2xl">✨</span>
-              </div>
+              </div> */}
             </div>
           </div>
         </div>

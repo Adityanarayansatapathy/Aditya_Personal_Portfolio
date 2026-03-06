@@ -10,20 +10,20 @@ const Resume = () => {
 
   const resumeData = {
     personalInfo: {
-      name: "Aditya Kumar",
-      title: "Java Full Stack Developer",
-      email: "aditya.developer@email.com",
-      phone: "+91 98765 43210",
-      location: "Bangalore, India",
-      linkedin: "linkedin.com/in/aditya-developer",
-      github: "github.com/aditya"
+      name: "Aditya Narayan Satapathy",
+      title: "Software Engineer",
+      email: "adityaschikanta12@gmail.com",
+      phone: "+91 9556277718",
+      location: "Odisha, India",
+      linkedin: "https://www.linkedin.com/in/aditya-s-6078a6224",
+      github: "https://github.com/Adityanarayansatapathy"
     },
-    summary: "Passionate Java Full Stack Developer with 2+ years of experience in building scalable web applications using Spring Boot, Angular, React, and cloud technologies. Proven track record of delivering high-quality solutions and optimizing application performance.",
+    summary: "Passionate Java Full Stack Developer with 2.5+ years of experience in building scalable web applications using Spring Boot, Angular, React, and cloud technologies. Proven track record of delivering high-quality solutions and optimizing application performance.",
     experience: [
       {
-        company: "Tech Solutions Pvt Ltd",
-        position: "Java Full Stack Developer",
-        duration: "Jan 2022 - Present",
+        company: "center For Study Of Science, Technology and Policy(CSTEP)",
+        position: "Software Engineer",
+        duration: "Oct 2025 - Present",
         location: "Bangalore, India",
         responsibilities: [
           "Developed and maintained microservices using Spring Boot and REST APIs",
@@ -34,10 +34,10 @@ const Resume = () => {
         ]
       },
       {
-        company: "Innovate Software Solutions",
-        position: "Junior Java Developer",
-        duration: "Jul 2021 - Dec 2021",
-        location: "Bangalore, India",
+        company: "Raju Tech Pvt. ltd",
+        position: "Associate Software Engineer",
+        duration: "Nov 2023 - Oct 2025",
+        location: "Hyderabad, India",
         responsibilities: [
           "Assisted in developing enterprise applications using Java and Spring Framework",
           "Created responsive web interfaces using HTML, CSS, and JavaScript",
@@ -49,38 +49,53 @@ const Resume = () => {
     education: [
       {
         degree: "Bachelor of Technology in Computer Science",
-        institution: "VIT University",
-        year: "2017 - 2021",
-        grade: "CGPA: 8.5/10"
+        institution: "Utkal University",
+        year: "2017 - 2020",
+        grade: "CGPA: 9.02/10"
       },
       {
-        degree: "Java Full Stack Development",
-        institution: "Besant Technologies",
-        year: "2021",
-        grade: "Certification Completed"
+        degree: "Master Of Computer Application(MCA)",
+        institution: "North Orissa University",
+        year: "2022",
+        grade: "CGPA: 9.05/10"
       }
     ],
     skills: {
       backend: ["Java", "Spring Boot", "Spring Framework", "Microservices", "REST APIs", "JPA/Hibernate"],
-      frontend: ["Angular", "React", "TypeScript", "HTML5", "CSS3", "JavaScript", "Bootstrap", "Tailwind CSS"],
+      frontend: ["Angular", "Leaflets","React", "TypeScript", "HTML5", "CSS3", "JavaScript", "Bootstrap", "Tailwind CSS"],
       database: ["MySQL", "Oracle", "MongoDB", "PostgreSQL"],
       tools: ["Git", "Maven", "Docker", "Jenkins", "Postman", "IntelliJ IDEA", "VS Code"],
       cloud: ["AWS", "Azure", "Docker", "Kubernetes"]
     },
     projects: [
       {
-        name: "Loan Management System",
-        tech: ["Spring Boot", "Angular", "MySQL", "AWS"],
+        name: "RTSE(RoofTop Solar Explorer)",
+        tech: ["Spring Boot", "Angular", "PostgreSQL", "Java" , "AG Grid" , "Angular Material","GIS"],
+        description: "Enterprise web application for GIS-based rooftop solar potential assessment, system sizing, and energy generation feasibility analysis."
+      },
+      {
+        name: "Construction ERP Software",
+        tech: ["Spring Boot", "Angular", "MYSQL", "PrimeNG" , "AG Grid" , "Angular Material"],
+        description: "Real-time analytics dashboard for e-commerce platforms with sales tracking and customer insights."
+      },
+      {
+        name: "Hotel  Management System",
+        tech: ["Spring Boot", "Angular", "MySQL", "AWS" , "Typescript" , "CSS3" , "HTML5"],
         description: "Complete loan processing system with customer management, loan approval workflow, and payment tracking."
       },
       {
         name: "Employee Management Portal",
-        tech: ["Spring Boot", "React", "PostgreSQL", "Docker"],
+        tech: ["Spring Boot", "React", "PostgreSQL", "Bootstrap5" , "Tailwind CSS"],
         description: "Full-featured HR management system with employee records, attendance tracking, and performance evaluation."
       },
       {
+        name: "E-commerce Flipkart Clone Application",
+        tech: ["Spring Boot", "Angular", "MYSQL", "Javascript" , "Typescript" , "Bootstrap"],
+        description: "Real-time analytics dashboard for e-commerce platforms with sales tracking and customer insights."
+      },
+      {
         name: "E-commerce Analytics Dashboard",
-        tech: ["Spring Boot", "Angular", "MongoDB", "Chart.js"],
+        tech: ["Spring Boot", "ReactJS", "MYSQL", "Chart.js" , "TailwindCSS"],
         description: "Real-time analytics dashboard for e-commerce platforms with sales tracking and customer insights."
       }
     ],
@@ -88,21 +103,21 @@ const Resume = () => {
       "Oracle Certified Associate Java SE 8 Programmer",
       "AWS Certified Cloud Practitioner",
       "Spring Professional Certification",
-      "MongoDB Developer Associate"
+      "Java Full Stack Developer"
     ]
   };
 
   const handleDownloadResume = () => {
     // Create a downloadable PDF version
     const link = document.createElement('a');
-    link.href = '/Aditya_Resume.pdf';
-    link.download = 'Aditya_Kumar_Resume.pdf';
+    link.href = 'https://drive.google.com/file/d/1yolxRQr1r_JQ-KaL6tGLGtD35eVDr25X/view?usp=drive_link';
+    link.download = 'Aditya_Satapathy_Resume.pdf';
     link.click();
   };
 
   const handleViewResume = () => {
     // Open resume in new tab for viewing
-    window.open('/Aditya_Resume.pdf', '_blank');
+    window.open('https://drive.google.com/file/d/1yolxRQr1r_JQ-KaL6tGLGtD35eVDr25X/view?usp=drive_link', '_blank');
   };
 
   return (

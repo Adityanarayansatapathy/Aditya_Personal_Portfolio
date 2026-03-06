@@ -26,82 +26,85 @@ const GitHubStats = () => {
   ];
 
   const languageStats = [
-    { language: 'Java', percentage: 45, lines: 125000, color: '#f89820' },
-    { language: 'TypeScript', percentage: 25, lines: 68000, color: '#3178c6' },
-    { language: 'JavaScript', percentage: 15, lines: 42000, color: '#f1e05a' },
-    { language: 'SQL', percentage: 8, lines: 22000, color: '#e38c00' },
-    { language: 'HTML/CSS', percentage: 5, lines: 14000, color: '#e34c26' },
-    { language: 'Python', percentage: 2, lines: 5500, color: '#3572A5' }
+    { language: 'Java(Core and Advance)', percentage: 80, lines: 125000, color: '#f89820' },
+    { language: 'Angular,Leaflets,Typescript,Next.js', percentage: 90, lines: 125000, color: '#e24814ff' },
+    { language: 'ReactJS and Javascript', percentage: 92, lines: 125000, color: '#12d6f0ff' },
+    { language: 'Spring,Spring boot', percentage: 75, lines: 68000, color: '#3178c6' },
+    { language: 'HTML,CSS,Tailwind CSS,Bootstrap', percentage: 78, lines: 42000, color: '#f1e05a' },
+    { language: 'SQL,MYSQL,PostgreSQL,Oracle', percentage: 65, lines: 22000, color: '#e38c00' },
+    { language: 'GIT,CI/CD,AWS,Vercel', percentage: 80, lines: 14000, color: '#e34c26' },
+    { language: 'Python,NodeJS', percentage: 50, lines: 5500, color: '#3572A5' }
   ];
 
-  const repositories = [
-    {
-      name: 'loan-management-system',
-      description: 'Enterprise loan management platform built with Spring Boot and Angular',
-      language: 'Java',
-      stars: 45,
-      forks: 12,
-      watchers: 8,
-      lastUpdate: '2 days ago',
-      isPrivate: false,
-      topics: ['spring-boot', 'angular', 'microservices', 'fintech']
-    },
-    {
-      name: 'construction-erp',
-      description: 'Complete ERP solution for construction project management',
-      language: 'Java',
-      stars: 32,
-      forks: 8,
-      watchers: 5,
-      lastUpdate: '1 week ago',
-      isPrivate: false,
-      topics: ['erp', 'spring-boot', 'oracle', 'project-management']
-    },
-    {
-      name: 'employee-dashboard',
-      description: 'Modern HR management system with React and Spring Boot',
-      language: 'TypeScript',
-      stars: 28,
-      forks: 6,
-      watchers: 4,
-      lastUpdate: '3 days ago',
-      isPrivate: false,
-      topics: ['react', 'hr-management', 'postgresql', 'redis']
-    },
-    {
-      name: 'analytics-dashboard',
-      description: 'Real-time business intelligence dashboard with interactive charts',
-      language: 'TypeScript',
-      stars: 38,
-      forks: 10,
-      watchers: 7,
-      lastUpdate: '5 days ago',
-      isPrivate: false,
-      topics: ['react', 'analytics', 'd3js', 'websocket']
-    },
-    {
-      name: 'microservices-ecommerce',
-      description: 'Scalable e-commerce backend with microservices architecture',
-      language: 'Java',
-      stars: 67,
-      forks: 23,
-      watchers: 15,
-      lastUpdate: '1 day ago',
-      isPrivate: false,
-      topics: ['microservices', 'docker', 'kubernetes', 'aws']
-    },
-    {
-      name: 'task-management-pwa',
-      description: 'Progressive web app for team task management',
-      language: 'TypeScript',
-      stars: 24,
-      forks: 5,
-      watchers: 3,
-      lastUpdate: '4 days ago',
-      isPrivate: false,
-      topics: ['pwa', 'react', 'offline-first', 'service-worker']
-    }
-  ];
+ const repositories = [
+  {
+    name: 'loan-management-system',
+    description: 'Enterprise-grade loan management platform with customer onboarding, loan tracking, and repayments, built using Spring Boot and Angular.',
+    language: 'Java',
+    stars: 85,
+    forks: 30,
+    watchers: 20,
+    lastUpdate: '2 days ago',
+    isPrivate: false,
+    topics: ['spring-boot', 'angular', 'microservices', 'fintech', 'mysql']
+  },
+  {
+    name: 'construction-erp',
+    description: 'Complete ERP solution for construction companies, featuring modules like Inventory, Payroll, Projects, and Billing.',
+    language: 'Java',
+    stars: 60,
+    forks: 18,
+    watchers: 12,
+    lastUpdate: '1 week ago',
+    isPrivate: false,
+    topics: ['erp', 'spring-boot', 'oracle', 'project-management', 'enterprise']
+  },
+  {
+    name: 'employee-dashboard',
+    description: 'Modern HR management system with role-based dashboards, employee tracking, and payroll integration (React + Spring Boot).',
+    language: 'TypeScript',
+    stars: 52,
+    forks: 15,
+    watchers: 10,
+    lastUpdate: '3 days ago',
+    isPrivate: false,
+    topics: ['react', 'spring-boot', 'hr-management', 'postgresql', 'redis']
+  },
+  {
+    name: 'analytics-dashboard',
+    description: 'Real-time BI dashboard with interactive charts, WebSocket live updates, and advanced filtering using React + D3.js.',
+    language: 'TypeScript',
+    stars: 73,
+    forks: 22,
+    watchers: 18,
+    lastUpdate: '5 days ago',
+    isPrivate: false,
+    topics: ['react', 'analytics', 'd3js', 'websocket', 'tailwindcss']
+  },
+  {
+    name: 'microservices-ecommerce',
+    description: 'Highly scalable e-commerce backend powered by Java microservices, Docker, Kubernetes, and AWS cloud integration.',
+    language: 'Java',
+    stars: 120,
+    forks: 40,
+    watchers: 28,
+    lastUpdate: '1 day ago',
+    isPrivate: false,
+    topics: ['microservices', 'docker', 'kubernetes', 'aws', 'ecommerce']
+  },
+  {
+    name: 'task-management-pwa',
+    description: 'Progressive Web App for team task management with offline-first support, notifications, and service workers.',
+    language: 'TypeScript',
+    stars: 46,
+    forks: 12,
+    watchers: 8,
+    lastUpdate: '4 days ago',
+    isPrivate: false,
+    topics: ['pwa', 'react', 'offline-first', 'service-worker', 'productivity']
+  }
+];
+
 
   const githubStats = {
     totalRepos: 42,
@@ -114,12 +117,52 @@ const GitHubStats = () => {
     profileViews: 1543
   };
 
-  const achievements = [
-    { title: 'Arctic Code Vault Contributor', icon: '🏔️', description: 'Code preserved in the Arctic Code Vault' },
-    { title: 'Pull Shark', icon: '🦈', description: 'Opened multiple pull requests' },
-    { title: 'Quickdraw', icon: '⚡', description: 'Closed issues and PRs quickly' },
-    { title: 'YOLO', icon: '🎯', description: 'Merged pull requests without reviews' }
-  ];
+ const achievements = [
+  {
+    title: 'Full Stack Software Engineer',
+    icon: '💻',
+    description: 'Designed, developed, and deployed enterprise-grade full stack applications using Java (Spring Boot) and Angular/React'
+  },
+  {
+    title: 'Enterprise Application Development',
+    icon: '🏗️',
+    description: 'Worked on large-scale, modular applications with clean architecture, reusable components, and scalable backend services'
+  },
+  {
+    title: 'API & Backend Specialist',
+    icon: '🔗',
+    description: 'Designed secure RESTful APIs with JWT authentication, role-based access control, and robust error handling'
+  },
+  {
+    title: 'Database & Performance Optimization',
+    icon: '🗄️',
+    description: 'Optimized SQL queries, improved API response times, and designed efficient database schemas for high-traffic applications'
+  },
+  {
+    title: 'Production-Ready Systems',
+    icon: '🚀',
+    description: 'Delivered and maintained production applications with high availability, stability, and real-world user traffic'
+  },
+  {
+    title: 'Agile & Team Collaboration',
+    icon: '🤝',
+    description: 'Collaborated with cross-functional teams in Agile/Scrum environments, participating in sprint planning, reviews, and retrospectives'
+  },
+  {
+    title: 'Problem Solving & Debugging',
+    icon: '🧩',
+    description: 'Strong problem-solving skills with experience debugging complex frontend and backend issues in enterprise codebases'
+  },
+  {
+    title: 'Continuous Learning',
+    icon: '📚',
+    description: 'Continuously learning modern frameworks, system design principles, and best practices to build maintainable software'
+  },
+  // { title: 'Hackathon Participant', icon: '🏆', description: 'Participated in coding hackathons and developed innovative projects under tight deadlines' },
+  // { title: 'Database Expert', icon: '🗄️', description: 'Optimized SQL queries and implemented scalable database designs for enterprise apps' },
+  
+];
+
 
   return (
     <section id="github-stats" className="py-20 relative">

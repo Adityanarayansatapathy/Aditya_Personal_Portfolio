@@ -5,7 +5,7 @@ const About = () => {
   const highlights = [
     {
       icon: Code,
-      title: '2+ Years Experience',
+      title: '2.5+ Years Experience',
       description: 'Professional Java Full Stack Development'
     },
     {
@@ -42,10 +42,10 @@ const About = () => {
           <div className="space-y-6 fade-in-up">
             <div className="space-y-4">
               <h3 className="text-2xl font-bold text-foreground">
-                Hi, I'm Aditya - Java Full Stack Developer
+                Hi, I'm Aditya - Java Software Developer
               </h3>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                I'm a passionate software engineer with over 2 years of experience in building 
+                I'm a passionate software engineer with over 3+ years of experience in building 
                 robust, scalable web applications. My expertise spans across the full technology 
                 stack, from designing efficient backend systems with Java and Spring Boot to 
                 creating intuitive user interfaces with Angular and React.
@@ -67,19 +67,19 @@ const About = () => {
             <div className="grid grid-cols-2 gap-4 pt-4">
               <div className="space-y-2">
                 <h4 className="font-semibold text-primary">Backend</h4>
-                <p className="text-sm text-muted-foreground">Java, Spring Boot, Microservices, REST APIs</p>
+                <p className="text-sm text-muted-foreground">Java,Spring, Spring Boot, Microservices, REST APIs , Hibernate, JPA,Python</p>
               </div>
               <div className="space-y-2">
                 <h4 className="font-semibold text-primary">Frontend</h4>
-                <p className="text-sm text-muted-foreground">Angular, React, TypeScript, Tailwind CSS</p>
+                <p className="text-sm text-muted-foreground">Angular, React, TypeScript, Tailwind CSS, Javascript,NextJS, Leaflets, MicroFrontend</p>
               </div>
               <div className="space-y-2">
                 <h4 className="font-semibold text-primary">Database</h4>
-                <p className="text-sm text-muted-foreground">MySQL, Oracle, MongoDB</p>
+                <p className="text-sm text-muted-foreground">MySQL, Oracle(SQL), MongoDB , PostgreSQL</p>
               </div>
               <div className="space-y-2">
                 <h4 className="font-semibold text-primary">Cloud & Tools</h4>
-                <p className="text-sm text-muted-foreground">AWS, Docker, Git, Jenkins</p>
+                <p className="text-sm text-muted-foreground">AWS, Docker, Git, Jenkins, CI/CD,Vercel</p>
               </div>
             </div>
           </div>

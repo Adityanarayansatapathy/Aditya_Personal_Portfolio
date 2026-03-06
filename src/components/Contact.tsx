@@ -20,24 +20,25 @@ const Contact = () => {
     {
       icon: Mail,
       label: 'Email',
-      value: 'aditya.developer@email.com',
-      href: 'mailto:aditya.developer@email.com',
+      value: 'adityasatapathy2024@gmail.com',
+      href: 'mailto:adityasatapathy2024@gmail.com',
       color: 'text-blue-500'
     },
     {
       icon: Phone,
       label: 'Phone',
-      value: '+91 98765 43210',
-      href: 'tel:+919876543210',
+      value: '+91 9556277718',
+      href: 'tel:+919556277718',
       color: 'text-green-500'
     },
     {
-      icon: MapPin,
-      label: 'Location',
-      value: 'Bangalore, India',
-      href: 'https://maps.google.com/?q=Bangalore,India',
-      color: 'text-red-500'
-    }
+  icon: MapPin,
+  label: 'Location',
+  value: 'Odisha, India',
+  href: 'https://maps.google.com/?q=Odisha,India',
+  color: 'text-red-500'
+}
+
   ];
 
   const socialLinks = [
@@ -87,38 +88,30 @@ const Contact = () => {
     }));
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
+ const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();
+  setIsSubmitting(true);
 
-    // Simulate form submission
-    try {
-      // In a real application, you would send the data to your backend
-      // or use a service like EmailJS, Formspree, etc.
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      
-      toast({
-        title: "Message Sent! 🎉",
-        description: "Thanks for reaching out! I'll get back to you within 24 hours.",
-      });
+  try {
+    console.log("Form submitted:", formData);
 
-      // Reset form
-      setFormData({
-        name: '',
-        email: '',
-        subject: '',
-        message: ''
-      });
-    } catch (error) {
-      toast({
-        title: "Error sending message",
-        description: "Please try again or contact me directly via email.",
-        variant: "destructive",
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
+    toast({
+      title: "Message Logged ✅",
+      description: "Check the console for your submitted data.",
+    });
+
+    setFormData({ name: "", email: "", subject: "", message: "" });
+  } catch (error) {
+    console.error(error);
+    toast({
+      title: "Error",
+      description: "Something went wrong!",
+      variant: "destructive",
+    });
+  } finally {
+    setIsSubmitting(false);
+  }
+};
 
   const isFormValid = formData.name && formData.email && formData.message;
 
